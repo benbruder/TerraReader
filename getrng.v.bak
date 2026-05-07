@@ -1,0 +1,27 @@
+module getrng (
+	input wire clk, reset, trig
+	output reg [9:0] out
+	
+	parameter IDLE = 2'd0, RUN = 2'd1;
+	
+	genvar i;
+	generate
+		for (i = 0; i < 10; i = i+1) begin
+			
+
+module oscillator (
+	input wire enable,
+	output wire out );
+	
+	(* keep = "true" *) wire w1;
+	(* keep = "true" *) wire w2;
+	(* keep = "true" *) wire w3;
+	(* keep = "true" *) wire w4;
+	
+	assign w1 = ~(enable & w4)
+	assign w2 = ~w1;
+	assign w3 = ~w2;
+	assign w4 = ~w3;
+	
+	assign out = w4;
+endmodule

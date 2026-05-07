@@ -1,0 +1,260 @@
+|main
+clk => out[4][0].CLK
+clk => out[4][1].CLK
+clk => out[4][2].CLK
+clk => out[4][3].CLK
+clk => out[4][4].CLK
+clk => out[4][5].CLK
+clk => out[4][6].CLK
+clk => out[4][7].CLK
+clk => out[3][0].CLK
+clk => out[3][1].CLK
+clk => out[3][2].CLK
+clk => out[3][3].CLK
+clk => out[3][4].CLK
+clk => out[3][5].CLK
+clk => out[3][6].CLK
+clk => out[3][7].CLK
+clk => out[2][0].CLK
+clk => out[2][1].CLK
+clk => out[2][2].CLK
+clk => out[2][3].CLK
+clk => out[2][4].CLK
+clk => out[2][5].CLK
+clk => out[2][6].CLK
+clk => out[2][7].CLK
+clk => out[1][0].CLK
+clk => out[1][1].CLK
+clk => out[1][2].CLK
+clk => out[1][3].CLK
+clk => out[1][4].CLK
+clk => out[1][5].CLK
+clk => out[1][6].CLK
+clk => out[1][7].CLK
+clk => out[0][0].CLK
+clk => out[0][1].CLK
+clk => out[0][2].CLK
+clk => out[0][3].CLK
+clk => out[0][4].CLK
+clk => out[0][5].CLK
+clk => out[0][6].CLK
+clk => out[0][7].CLK
+clk => n_state.CLK
+clk => c_state.CLK
+reset => reset.IN1
+fastclk => fastclk.IN1
+sw[0] => Equal0.IN1
+sw[0] => Equal1.IN1
+sw[0] => Equal2.IN1
+sw[0] => Equal3.IN1
+sw[0] => Equal4.IN1
+sw[1] => Equal0.IN0
+sw[1] => Equal1.IN0
+sw[1] => Equal2.IN0
+sw[1] => Equal3.IN0
+sw[1] => Equal4.IN0
+sw[2] => Equal5.IN1
+sw[2] => Equal6.IN1
+sw[2] => Equal7.IN1
+sw[2] => Equal8.IN1
+sw[2] => Equal9.IN1
+sw[3] => Equal5.IN0
+sw[3] => Equal6.IN0
+sw[3] => Equal7.IN0
+sw[3] => Equal8.IN0
+sw[3] => Equal9.IN0
+sw[4] => Equal10.IN1
+sw[4] => Equal11.IN1
+sw[4] => Equal12.IN1
+sw[4] => Equal13.IN1
+sw[4] => Equal14.IN1
+sw[5] => Equal10.IN0
+sw[5] => Equal11.IN0
+sw[5] => Equal12.IN0
+sw[5] => Equal13.IN0
+sw[5] => Equal14.IN0
+sw[6] => Equal15.IN1
+sw[6] => Equal16.IN1
+sw[6] => Equal17.IN1
+sw[6] => Equal18.IN1
+sw[6] => Equal19.IN1
+sw[7] => Equal15.IN0
+sw[7] => Equal16.IN0
+sw[7] => Equal17.IN0
+sw[7] => Equal18.IN0
+sw[7] => Equal19.IN0
+sw[8] => Equal20.IN1
+sw[8] => Equal21.IN1
+sw[8] => Equal22.IN1
+sw[8] => Equal23.IN1
+sw[8] => Equal24.IN1
+sw[9] => Equal20.IN0
+sw[9] => Equal21.IN0
+sw[9] => Equal22.IN0
+sw[9] => Equal23.IN0
+sw[9] => Equal24.IN0
+disp_out[0] <= out[0][0].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[1] <= out[0][1].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[2] <= out[0][2].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[3] <= out[0][3].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[4] <= out[0][4].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[5] <= out[0][5].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[6] <= out[0][6].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[7] <= out[0][7].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[8] <= out[1][0].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[9] <= out[1][1].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[10] <= out[1][2].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[11] <= out[1][3].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[12] <= out[1][4].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[13] <= out[1][5].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[14] <= out[1][6].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[15] <= out[1][7].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[16] <= out[2][0].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[17] <= out[2][1].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[18] <= out[2][2].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[19] <= out[2][3].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[20] <= out[2][4].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[21] <= out[2][5].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[22] <= out[2][6].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[23] <= out[2][7].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[24] <= out[3][0].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[25] <= out[3][1].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[26] <= out[3][2].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[27] <= out[3][3].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[28] <= out[3][4].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[29] <= out[3][5].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[30] <= out[3][6].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[31] <= out[3][7].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[32] <= out[4][0].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[33] <= out[4][1].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[34] <= out[4][2].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[35] <= out[4][3].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[36] <= out[4][4].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[37] <= out[4][5].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[38] <= out[4][6].DB_MAX_OUTPUT_PORT_TYPE
+disp_out[39] <= out[4][7].DB_MAX_OUTPUT_PORT_TYPE
+count_out[0] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+count_out[1] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+count_out[2] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+count_out[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+count_out[4] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+count_out[5] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+count_out[6] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+cheat[0] <= getrng:rando_gen.port3
+cheat[1] <= getrng:rando_gen.port3
+cheat[2] <= getrng:rando_gen.port3
+cheat[3] <= getrng:rando_gen.port3
+cheat[4] <= getrng:rando_gen.port3
+cheat[5] <= getrng:rando_gen.port3
+cheat[6] <= getrng:rando_gen.port3
+cheat[7] <= getrng:rando_gen.port3
+cheat[8] <= getrng:rando_gen.port3
+cheat[9] <= getrng:rando_gen.port3
+
+
+|main|getrng:rando_gen
+clk => out[0]~reg0.CLK
+clk => out[1]~reg0.CLK
+clk => out[2]~reg0.CLK
+clk => out[3]~reg0.CLK
+clk => out[4]~reg0.CLK
+clk => out[5]~reg0.CLK
+clk => out[6]~reg0.CLK
+clk => out[7]~reg0.CLK
+clk => out[8]~reg0.CLK
+clk => out[9]~reg0.CLK
+clk => ready~reg0.CLK
+clk => osc_enable.CLK
+clk => timer[0].CLK
+clk => timer[1].CLK
+clk => timer[2].CLK
+clk => timer[3].CLK
+clk => timer[4].CLK
+clk => timer[5].CLK
+clk => timer[6].CLK
+clk => timer[7].CLK
+clk => state~3.DATAIN
+reset => out[0]~reg0.ACLR
+reset => out[1]~reg0.ACLR
+reset => out[2]~reg0.ACLR
+reset => out[3]~reg0.ACLR
+reset => out[4]~reg0.ACLR
+reset => out[5]~reg0.ACLR
+reset => out[6]~reg0.ACLR
+reset => out[7]~reg0.ACLR
+reset => out[8]~reg0.ACLR
+reset => out[9]~reg0.ACLR
+reset => ready~reg0.ACLR
+reset => osc_enable.ACLR
+reset => timer[0].ACLR
+reset => timer[1].ACLR
+reset => timer[2].ACLR
+reset => timer[3].ACLR
+reset => timer[4].ACLR
+reset => timer[5].ACLR
+reset => timer[6].ACLR
+reset => timer[7].ACLR
+reset => state~5.DATAIN
+ready <= ready~reg0.DB_MAX_OUTPUT_PORT_TYPE
+out[0] <= out[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= out[4]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= out[5]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= out[6]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+out[7] <= out[7]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+out[8] <= out[8]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+out[9] <= out[9]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|getrng:rando_gen|oscillator:bunch_o_bitz[0].osc_instance
+enable => w1.IN0
+out <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|getrng:rando_gen|oscillator:bunch_o_bitz[1].osc_instance
+enable => w1.IN0
+out <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|getrng:rando_gen|oscillator:bunch_o_bitz[2].osc_instance
+enable => w1.IN0
+out <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|getrng:rando_gen|oscillator:bunch_o_bitz[3].osc_instance
+enable => w1.IN0
+out <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|getrng:rando_gen|oscillator:bunch_o_bitz[4].osc_instance
+enable => w1.IN0
+out <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|getrng:rando_gen|oscillator:bunch_o_bitz[5].osc_instance
+enable => w1.IN0
+out <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|getrng:rando_gen|oscillator:bunch_o_bitz[6].osc_instance
+enable => w1.IN0
+out <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|getrng:rando_gen|oscillator:bunch_o_bitz[7].osc_instance
+enable => w1.IN0
+out <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|getrng:rando_gen|oscillator:bunch_o_bitz[8].osc_instance
+enable => w1.IN0
+out <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|main|getrng:rando_gen|oscillator:bunch_o_bitz[9].osc_instance
+enable => w1.IN0
+out <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+

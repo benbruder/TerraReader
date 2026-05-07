@@ -1,0 +1,5 @@
+
+State Machine - |main|getrng:rando_gen|state
+Name state.DONE 
+state.RUN 0 
+state.DONE 1 

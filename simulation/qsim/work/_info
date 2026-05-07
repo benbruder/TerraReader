@@ -1,0 +1,94 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/Ben/Documents/Quartus Projects/FinalProject/simulation/qsim
+vgetrng
+Z1 !s110 1765484755
+!i10b 1
+!s100 E7^c>h;_4VV;3j=nTW2z:3
+IGSn:f]8Fm3>b0Y^Oh4:Se0
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+R0
+w1765484755
+Z3 8main.vo
+Z4 Fmain.vo
+Z5 L0 31
+Z6 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z7 !s108 1765484755.000000
+Z8 !s107 main.vo|
+Z9 !s90 -work|work|main.vo|
+!i113 1
+Z10 o-work work
+Z11 tCvgOpt 0
+vgetrng_vlg_vec_tst
+R1
+!i10b 1
+!s100 TVEbPnBEjiS3z[ZYlT<5K1
+IUMT3LI^aEjj;6_5]Uf[1W1
+R2
+R0
+w1765484754
+Z12 8Waveform.vwf.vt
+Z13 FWaveform.vwf.vt
+Z14 L0 29
+R6
+r1
+!s85 0
+31
+R7
+!s107 Waveform.vwf.vt|
+Z15 !s90 -work|work|Waveform.vwf.vt|
+!i113 1
+R10
+R11
+vmain
+Z16 !s110 1765488144
+!i10b 1
+!s100 6W9eQ5gkXG?63caeo59S30
+I<;22GD^oV9>8i4L=dC0Q`1
+R2
+R0
+Z17 w1765488143
+R3
+R4
+R5
+R6
+r1
+!s85 0
+31
+Z18 !s108 1765488144.000000
+R8
+R9
+!i113 1
+R10
+R11
+vmain_vlg_vec_tst
+R16
+!i10b 1
+!s100 8NL;n?QE;jeRT920_hH892
+ITnFXYg;3Oi5cLX6l46W=l2
+R2
+R0
+R17
+R12
+R13
+R14
+R6
+r1
+!s85 0
+31
+R18
+!s107 Waveform.vwf.vt|
+R15
+!i113 1
+R10
+R11
