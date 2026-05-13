@@ -1,0 +1,30 @@
+module main (
+    input  wire       MAX10_CLK1_50, // Physical Pin P11 (50MHz Oscillator)
+    input  wire       KEY0,          // Physical Pin B8 (Reset)
+    input  wire       ARDUINO_IO14,  // Arduino Ready Signal from Nano
+    output wire       ARDUINO_IO10,  // XCLK to Camera
+    output wire [9:0] LEDR           // Debug LEDs
+);
+
+    wire clk_24;
+    wire pll_locked;
+
+    // 1. Instantiate the PLL
+    // This takes the 50MHz onboard clock and outputs a stable 24MHz
+    my_pll pll_inst (
+        .inclk0 (MAX10_CLK1_50),
+        .areset (!KEY0),        // Reset PLL if KEY0 is pressed
+        .c0     (clk_24),       // Our 24MHz target
+        .locked (pll_locked)    // High when clock is stable
+    );
+
+    // 2. Output the 24MHz clock to the Camera XCLK pin
+    assign ARDUINO_IO10 = clk_24;
+
+    // 3. Debug Logic
+    // LED 0: Lights up when PLL is stable
+    // LED 1: Lights up when Arduino signals it is finished with I2C
+    assign LEDR[0] = pll_locked;
+    assign LEDR[1] = ARDUINO_IO14;
+
+endmodule

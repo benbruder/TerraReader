@@ -1,0 +1,38 @@
+Info: Starting: Create block symbol file (.bsf)
+Info: qsys-generate "C:\Users\Ben\Documents\Quartus Projects\IPFInalProject\sdram_system.qsys" --block-symbol-file --output-directory="C:\Users\Ben\Documents\Quartus Projects\IPFInalProject\sdram_system" --family="MAX 10" --part=10M50DAF484C7G
+Progress: Loading IPFInalProject/sdram_system.qsys
+Progress: Reading input file
+Progress: Adding clk_0 [clock_source 18.1]
+Progress: Parameterizing module clk_0
+Progress: Adding new_sdram_controller_0 [altera_avalon_new_sdram_controller 18.1]
+Progress: Parameterizing module new_sdram_controller_0
+Progress: Building connections
+Progress: Parameterizing connections
+Progress: Validating
+Progress: Done reading input file
+Info: sdram_system.new_sdram_controller_0: SDRAM Controller will only be supported in Quartus Prime Standard Edition in the future release.
+Info: qsys-generate succeeded.
+Info: Finished: Create block symbol file (.bsf)
+Info: 
+Info: Starting: Create HDL design files for synthesis
+Info: qsys-generate "C:\Users\Ben\Documents\Quartus Projects\IPFInalProject\sdram_system.qsys" --synthesis=VERILOG --output-directory="C:\Users\Ben\Documents\Quartus Projects\IPFInalProject\sdram_system\synthesis" --family="MAX 10" --part=10M50DAF484C7G
+Progress: Loading IPFInalProject/sdram_system.qsys
+Progress: Reading input file
+Progress: Adding clk_0 [clock_source 18.1]
+Progress: Parameterizing module clk_0
+Progress: Adding new_sdram_controller_0 [altera_avalon_new_sdram_controller 18.1]
+Progress: Parameterizing module new_sdram_controller_0
+Progress: Building connections
+Progress: Parameterizing connections
+Progress: Validating
+Progress: Done reading input file
+Info: sdram_system.new_sdram_controller_0: SDRAM Controller will only be supported in Quartus Prime Standard Edition in the future release.
+Info: sdram_system: Generating sdram_system "sdram_system" for QUARTUS_SYNTH
+Info: new_sdram_controller_0: Starting RTL generation for module 'sdram_system_new_sdram_controller_0'
+Info: new_sdram_controller_0:   Generation command is [exec C:/intelfpga_lite/18.1/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.1/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_new_sdram_controller -- C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_new_sdram_controller/generate_rtl.pl --name=sdram_system_new_sdram_controller_0 --dir=C:/Users/Ben/AppData/Local/Temp/alt0586_2671137800715767447.dir/0002_new_sdram_controller_0_gen/ --quartus_dir=C:/intelfpga_lite/18.1/quartus --verilog --config=C:/Users/Ben/AppData/Local/Temp/alt0586_2671137800715767447.dir/0002_new_sdram_controller_0_gen//sdram_system_new_sdram_controller_0_component_configuration.pl  --do_build_sim=0  ]
+Info: new_sdram_controller_0: Done RTL generation for module 'sdram_system_new_sdram_controller_0'
+Info: new_sdram_controller_0: "sdram_system" instantiated altera_avalon_new_sdram_controller "new_sdram_controller_0"
+Info: rst_controller: "sdram_system" instantiated altera_reset_controller "rst_controller"
+Info: sdram_system: Done "sdram_system" with 3 modules, 5 files
+Info: qsys-generate succeeded.
+Info: Finished: Create HDL design files for synthesis

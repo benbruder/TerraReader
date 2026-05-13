@@ -1,0 +1,162 @@
+module sdram_master (
+    input  wire        clk,
+    input  wire        reset,
+
+    // ==========================================
+    // Avalon-MM Master Interface (To Qsys SDRAM)
+    // ==========================================
+    input  wire        avl_waitrequest,
+    input  wire [15:0] avl_readdata,
+    input  wire        avl_readdatavalid,
+    output reg  [25:0] avl_address,
+    output reg         avl_read,
+    output reg         avl_write,
+    output reg  [15:0] avl_writedata,
+
+    // ==========================================
+    // Camera Write FIFO Interface
+    // ==========================================
+    input  wire [9:0]  wr_fifo_usedw,  // How many pixels are waiting to be saved?
+    input  wire [15:0] wr_fifo_q,      // Data from the Camera FIFO
+    output reg         wr_fifo_rdreq,  // Pull the next pixel from the FIFO
+
+    // ==========================================
+    // VGA Read FIFO Interface
+    // ==========================================
+    input  wire [9:0]  rd_fifo_usedw,  // How many pixels are currently ready for VGA?
+    output reg         rd_fifo_wrreq,  // Push a pixel into the VGA FIFO
+    output reg  [15:0] rd_fifo_data    // Data to the VGA FIFO
+);
+
+    // Memory tracking variables (640 * 480 = 307,200 total 16-bit pixels)
+    reg [25:0] write_address = 26'd0;
+    reg [25:0] read_address  = 26'd0;
+    
+    // State Machine States
+    localparam STATE_IDLE       = 3'd0;
+    localparam STATE_WRITE      = 3'd1;
+    localparam STATE_WRITE_WAIT = 3'd2;
+    localparam STATE_READ       = 3'd3;
+    localparam STATE_READ_WAIT  = 3'd4;
+
+    reg [2:0] state = STATE_IDLE;
+
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
+            state         <= STATE_IDLE;
+            avl_address   <= 26'd0;
+            avl_read      <= 1'b0;
+            avl_write     <= 1'b0;
+            avl_writedata <= 16'd0;
+            wr_fifo_rdreq <= 1'b0;
+            rd_fifo_wrreq <= 1'b0;
+            write_address <= 26'd0;
+            read_address  <= 26'd0;
+        end else begin
+            // Default states: don't request FIFO or Memory operations unless explicitly commanded
+            wr_fifo_rdreq <= 1'b0;
+            rd_fifo_wrreq <= 1'b0;
+            avl_read      <= 1'b0;
+            avl_write     <= 1'b0;
+
+            // ----------------------------------------------------
+            // Independent Asynchronous Catch: Read Data Valid
+            // The SDRAM can return data cycles AFTER you request it. 
+            // This catches it and immediately pushes it to the Read FIFO.
+            // ----------------------------------------------------
+            if (avl_readdatavalid) begin
+                rd_fifo_data  <= avl_readdata;
+                rd_fifo_wrreq <= 1'b1;
+            end
+
+            // ----------------------------------------------------
+            // Main Traffic Cop State Machine
+            // ----------------------------------------------------
+            case (state)
+                STATE_IDLE: begin
+                    // Priority 1: Do we have camera data waiting?
+                    if (wr_fifo_usedw > 0) begin
+                        wr_fifo_rdreq <= 1'b1;     // Tell FIFO to expose the data
+                        state <= STATE_WRITE;      // Move to write state
+                    end 
+                    // Priority 2: Is the VGA starving for pixels? (Assuming a 256-deep FIFO)
+                    else if (rd_fifo_usedw < 128) begin
+                        state <= STATE_READ;
+                    end
+                end
+
+                STATE_WRITE: begin
+                    // Assert the Avalon Write signals
+                    avl_address   <= write_address;
+                    avl_writedata <= wr_fifo_q; // Grab the data the FIFO just exposed
+                    avl_write     <= 1'b1;
+                    
+                    if (avl_waitrequest == 1'b0) begin
+                        // The SDRAM controller immediately accepted the write!
+                        // Increment our frame buffer address, wrapping at the end of the frame
+                        if (write_address == 26'd614398) // (640*480*2 bytes) - 2
+                            write_address <= 26'd0;
+                        else
+                            write_address <= write_address + 26'd2; // Avalon addresses are in BYTES
+
+                        state <= STATE_IDLE; 
+                    end else begin
+                        // The SDRAM controller is busy (likely refreshing). Wait for it.
+                        state <= STATE_WRITE_WAIT;
+                    end
+                end
+
+                STATE_WRITE_WAIT: begin
+                    // Hold the signals steady until waitrequest drops
+                    avl_address   <= write_address;
+                    avl_writedata <= wr_fifo_q;
+                    avl_write     <= 1'b1;
+
+                    if (avl_waitrequest == 1'b0) begin
+                        if (write_address == 26'd614398)
+                            write_address <= 26'd0;
+                        else
+                            write_address <= write_address + 26'd2;
+
+                        state <= STATE_IDLE;
+                    end
+                end
+
+                STATE_READ: begin
+                    // Assert the Avalon Read signals
+                    avl_address <= read_address;
+                    avl_read    <= 1'b1;
+                    
+                    if (avl_waitrequest == 1'b0) begin
+                        // Read request accepted!
+                        if (read_address == 26'd614398)
+                            read_address <= 26'd0;
+                        else
+                            read_address <= read_address + 26'd2;
+                            
+                        state <= STATE_IDLE; 
+                    end else begin
+                        state <= STATE_READ_WAIT;
+                    end
+                end
+
+                STATE_READ_WAIT: begin
+                    // Hold the read request steady until waitrequest drops
+                    avl_address <= read_address;
+                    avl_read    <= 1'b1;
+
+                    if (avl_waitrequest == 1'b0) begin
+                        if (read_address == 26'd614398)
+                            read_address <= 26'd0;
+                        else
+                            read_address <= read_address + 26'd2;
+                            
+                        state <= STATE_IDLE;
+                    end
+                end
+
+                default: state <= STATE_IDLE;
+            endcase
+        end
+    end
+endmodule

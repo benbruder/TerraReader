@@ -1,0 +1,16 @@
+Analysis & Synthesis Status : Successful - Wed May 13 03:27:49 2026
+Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+Revision Name : FinalProj
+Top-level Entity Name : main
+Family : MAX 10
+Total logic elements : 880
+    Total combinational functions : 690
+    Dedicated logic registers : 606
+Total registers : 606
+Total pins : 81
+Total virtual pins : 0
+Total memory bits : 28,672
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 1
+UFM blocks : 0
+ADC blocks : 0

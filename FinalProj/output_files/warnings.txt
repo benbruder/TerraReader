@@ -1,0 +1,135 @@
+Warning (10037): Verilog HDL or VHDL warning at sdram_system_new_sdram_controller_0.v(318): conditional expression evaluates to a constant
+Warning (10037): Verilog HDL or VHDL warning at sdram_system_new_sdram_controller_0.v(328): conditional expression evaluates to a constant
+Warning (10037): Verilog HDL or VHDL warning at sdram_system_new_sdram_controller_0.v(338): conditional expression evaluates to a constant
+Warning (10037): Verilog HDL or VHDL warning at sdram_system_new_sdram_controller_0.v(682): conditional expression evaluates to a constant
+Warning (10230): Verilog HDL assignment warning at ov7670_capture.v(45): truncated value with size 32 to match size of target (10)
+Warning (10230): Verilog HDL assignment warning at ov7670_capture.v(55): truncated value with size 32 to match size of target (9)
+Warning (10230): Verilog HDL assignment warning at vga_test.v(72): truncated value with size 32 to match size of target (10)
+Warning (10230): Verilog HDL assignment warning at vga_test.v(75): truncated value with size 32 to match size of target (10)
+Warning (14284): Synthesized away the following node(s):
+	Warning (14285): Synthesized away the following RAM node(s):
+		Warning (14320): Synthesized away node "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|altsyncram_ddb1:FIFOram|q_b[0]"
+		Warning (14320): Synthesized away node "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|altsyncram_ddb1:FIFOram|q_b[5]"
+		Warning (14320): Synthesized away node "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|altsyncram_ddb1:FIFOram|q_b[6]"
+		Warning (14320): Synthesized away node "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|altsyncram_ddb1:FIFOram|q_b[11]"
+Warning (12241): 3 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Warning (13034): The following nodes have both tri-state and non-tri-state drivers
+	Warning (13035): Inserted always-enabled tri-state buffer between "ARDUINO_IO[10]" and its non-tri-state driver.
+Warning (13039): The following bidirectional pins have no drivers
+	Warning (13040): bidirectional pin "ARDUINO_IO[0]" has no driver
+	Warning (13040): bidirectional pin "ARDUINO_IO[1]" has no driver
+	Warning (13040): bidirectional pin "ARDUINO_IO[2]" has no driver
+	Warning (13040): bidirectional pin "ARDUINO_IO[3]" has no driver
+	Warning (13040): bidirectional pin "ARDUINO_IO[4]" has no driver
+	Warning (13040): bidirectional pin "ARDUINO_IO[5]" has no driver
+	Warning (13040): bidirectional pin "ARDUINO_IO[6]" has no driver
+	Warning (13040): bidirectional pin "ARDUINO_IO[7]" has no driver
+	Warning (13040): bidirectional pin "ARDUINO_IO[11]" has no driver
+	Warning (13040): bidirectional pin "ARDUINO_IO[12]" has no driver
+	Warning (13040): bidirectional pin "ARDUINO_IO[13]" has no driver
+	Warning (13040): bidirectional pin "ARDUINO_IO[14]" has no driver
+	Warning (13040): bidirectional pin "ARDUINO_IO[8]" has no driver
+	Warning (13040): bidirectional pin "ARDUINO_IO[9]" has no driver
+	Warning (13040): bidirectional pin "ARDUINO_IO[15]" has no driver
+Warning (13009): TRI or OPNDRN buffers permanently enabled
+	Warning (13010): Node "ARDUINO_IO[10]~synth"
+Warning (13024): Output pins are stuck at VCC or GND
+	Warning (13410): Pin "LEDR[3]" is stuck at GND
+	Warning (13410): Pin "LEDR[4]" is stuck at GND
+	Warning (13410): Pin "LEDR[5]" is stuck at GND
+	Warning (13410): Pin "LEDR[6]" is stuck at GND
+	Warning (13410): Pin "LEDR[7]" is stuck at GND
+	Warning (13410): Pin "LEDR[8]" is stuck at GND
+	Warning (13410): Pin "LEDR[9]" is stuck at GND
+	Warning (13410): Pin "DRAM_CKE" is stuck at VCC
+	Warning (13410): Pin "DRAM_LDQM" is stuck at GND
+	Warning (13410): Pin "DRAM_UDQM" is stuck at GND
+Warning (14632): Output pin "LEDR[1]" driven by bidirectional pin "ARDUINO_IO[14]" cannot be tri-stated
+Warning (15536): Implemented PLL "sample_pll:pll_inst|altpll:altpll_component|sample_pll_altpll:auto_generated|pll1" as MAX 10 PLL type, but with warnings
+	Warning (15559): Can't achieve requested value -54.0 degrees for clock output sample_pll:pll_inst|altpll:altpll_component|sample_pll_altpll:auto_generated|wire_pll1_clk[1] of parameter phase shift -- achieved value of -52.5 degrees
+	Info (15099): Implementing clock multiplication of 12, clock division of 25, and phase shift of 0 degrees (0 ps) for sample_pll:pll_inst|altpll:altpll_component|sample_pll_altpll:auto_generated|wire_pll1_clk[0] port
+	Info (15099): Implementing clock multiplication of 1, clock division of 1, and phase shift of -53 degrees (-2917 ps) for sample_pll:pll_inst|altpll:altpll_component|sample_pll_altpll:auto_generated|wire_pll1_clk[1] port
+Warning (292013): Feature LogicLock is only available with a valid subscription license. You can purchase a software subscription to gain full access to this feature.
+Warning (15714): Some pins have incomplete I/O assignments. Refer to the I/O Assignment Warnings report for details
+Warning (176250): Ignoring invalid fast I/O register assignments. See the Ignored Assignments panel in the Fitter Compilation Report for more information.
+Warning (176251): Ignoring some wildcard destinations of fast I/O register assignments
+	Info (176252): Wildcard assignment "Fast Output Enable Register=ON" to "oe" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[9]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[8]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[7]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[6]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[5]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[4]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[3]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[2]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[1]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[15]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[14]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[13]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[12]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[11]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[10]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_data[0]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_cmd[2]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_cmd[1]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_cmd[0]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+	Info (176252): Wildcard assignment "Fast Output Register=ON" to "m_addr[0]" matches multiple destination nodes -- some destinations are not valid targets for this assignment
+Warning (15058): PLL "sample_pll:pll_inst|altpll:altpll_component|sample_pll_altpll:auto_generated|pll1" is in normal or source synchronous mode with output clock "compensate_clock" set to clk[0] that is not fully compensated because it feeds an output pin -- only PLLs in zero delay buffer mode can fully compensate output pins
+Warning (15064): PLL "sample_pll:pll_inst|altpll:altpll_component|sample_pll_altpll:auto_generated|pll1" output port clk[0] feeds output pin "ARDUINO_IO[10]~output" via non-dedicated routing -- jitter performance depends on switching rate of other design elements. Use PLL dedicated clock outputs to ensure jitter performance
+Warning (15064): PLL "sample_pll:pll_inst|altpll:altpll_component|sample_pll_altpll:auto_generated|pll1" output port clk[1] feeds output pin "DRAM_CLK~output" via non-dedicated routing -- jitter performance depends on switching rate of other design elements. Use PLL dedicated clock outputs to ensure jitter performance
+Warning (171167): Found invalid Fitter assignments. See the Ignored Assignments panel in the Fitter Compilation Report for more information.
+Warning (169177): 34 pins must meet Intel FPGA requirements for 3.3-, 3.0-, and 2.5-V interfaces. For more information, refer to AN 447: Interfacing MAX 10 Devices with 3.3/3.0/2.5-V LVTTL/LVCMOS I/O Systems.
+	Info (169178): Pin ARDUINO_IO[8] uses I/O standard 3.3-V LVTTL at AB17
+	Info (169178): Pin ARDUINO_IO[9] uses I/O standard 3.3-V LVTTL at AA17
+	Info (169178): Pin ARDUINO_IO[15] uses I/O standard 3.3-V LVTTL at AA20
+	Info (169178): Pin ARDUINO_IO[0] uses I/O standard 3.3-V LVTTL at AB5
+	Info (169178): Pin ARDUINO_IO[1] uses I/O standard 3.3-V LVTTL at AB6
+	Info (169178): Pin ARDUINO_IO[2] uses I/O standard 3.3-V LVTTL at AB7
+	Info (169178): Pin ARDUINO_IO[3] uses I/O standard 3.3-V LVTTL at AB8
+	Info (169178): Pin ARDUINO_IO[4] uses I/O standard 3.3-V LVTTL at AB9
+	Info (169178): Pin ARDUINO_IO[5] uses I/O standard 3.3-V LVTTL at Y10
+	Info (169178): Pin ARDUINO_IO[6] uses I/O standard 3.3-V LVTTL at AA11
+	Info (169178): Pin ARDUINO_IO[7] uses I/O standard 3.3-V LVTTL at AA12
+	Info (169178): Pin ARDUINO_IO[10] uses I/O standard 3.3-V LVTTL at AB19
+	Info (169178): Pin ARDUINO_IO[11] uses I/O standard 3.3-V LVTTL at AA19
+	Info (169178): Pin ARDUINO_IO[12] uses I/O standard 3.3-V LVTTL at Y19
+	Info (169178): Pin ARDUINO_IO[13] uses I/O standard 3.3-V LVTTL at AB20
+	Info (169178): Pin ARDUINO_IO[14] uses I/O standard 3.3-V LVTTL at AB21
+	Info (169178): Pin DRAM_DQ[0] uses I/O standard 3.3-V LVTTL at Y21
+	Info (169178): Pin DRAM_DQ[1] uses I/O standard 3.3-V LVTTL at Y20
+	Info (169178): Pin DRAM_DQ[2] uses I/O standard 3.3-V LVTTL at AA22
+	Info (169178): Pin DRAM_DQ[3] uses I/O standard 3.3-V LVTTL at AA21
+	Info (169178): Pin DRAM_DQ[4] uses I/O standard 3.3-V LVTTL at Y22
+	Info (169178): Pin DRAM_DQ[5] uses I/O standard 3.3-V LVTTL at W22
+	Info (169178): Pin DRAM_DQ[6] uses I/O standard 3.3-V LVTTL at W20
+	Info (169178): Pin DRAM_DQ[7] uses I/O standard 3.3-V LVTTL at V21
+	Info (169178): Pin DRAM_DQ[8] uses I/O standard 3.3-V LVTTL at P21
+	Info (169178): Pin DRAM_DQ[9] uses I/O standard 3.3-V LVTTL at J22
+	Info (169178): Pin DRAM_DQ[10] uses I/O standard 3.3-V LVTTL at H21
+	Info (169178): Pin DRAM_DQ[11] uses I/O standard 3.3-V LVTTL at H22
+	Info (169178): Pin DRAM_DQ[12] uses I/O standard 3.3-V LVTTL at G22
+	Info (169178): Pin DRAM_DQ[13] uses I/O standard 3.3-V LVTTL at G20
+	Info (169178): Pin DRAM_DQ[14] uses I/O standard 3.3-V LVTTL at G19
+	Info (169178): Pin DRAM_DQ[15] uses I/O standard 3.3-V LVTTL at F22
+	Info (169178): Pin KEY0 uses I/O standard 3.3 V Schmitt Trigger at B8
+	Info (169178): Pin MAX10_CLK1_50 uses I/O standard 3.3-V LVTTL at P11
+Warning (169064): Following 16 pins have no output enable or a GND or VCC output enable - later changes to this connectivity may change fitting results
+	Info (169065): Pin ARDUINO_IO[8] has a permanently disabled output enable
+	Info (169065): Pin ARDUINO_IO[9] has a permanently disabled output enable
+	Info (169065): Pin ARDUINO_IO[15] has a permanently disabled output enable
+	Info (169065): Pin ARDUINO_IO[0] has a permanently disabled output enable
+	Info (169065): Pin ARDUINO_IO[1] has a permanently disabled output enable
+	Info (169065): Pin ARDUINO_IO[2] has a permanently disabled output enable
+	Info (169065): Pin ARDUINO_IO[3] has a permanently disabled output enable
+	Info (169065): Pin ARDUINO_IO[4] has a permanently disabled output enable
+	Info (169065): Pin ARDUINO_IO[5] has a permanently disabled output enable
+	Info (169065): Pin ARDUINO_IO[6] has a permanently disabled output enable
+	Info (169065): Pin ARDUINO_IO[7] has a permanently disabled output enable
+	Info (169065): Pin ARDUINO_IO[10] has a permanently enabled output enable
+	Info (169065): Pin ARDUINO_IO[11] has a permanently disabled output enable
+	Info (169065): Pin ARDUINO_IO[12] has a permanently disabled output enable
+	Info (169065): Pin ARDUINO_IO[13] has a permanently disabled output enable
+	Info (169065): Pin ARDUINO_IO[14] has a permanently disabled output enable
+Critical Warning (332148): Timing requirements not met
+Critical Warning (332148): Timing requirements not met
+Critical Warning (332148): Timing requirements not met

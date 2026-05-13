@@ -1,0 +1,82 @@
+module vga_test (
+    input  wire clk_25,     // 25 MHz pixel clock
+    input  wire reset,      // Active-high reset
+    
+    output reg        VGA_HS,     // Horizontal Sync
+    output reg        VGA_VS,     // Vertical Sync
+    output reg  [3:0] VGA_R,      // 4-bit Red
+    output reg  [3:0] VGA_G,      // 4-bit Green
+    output reg  [3:0] VGA_B       // 4-bit Blue
+);
+
+    // Standard 640x480 @ 60Hz VGA Timing Constants
+    parameter H_ACTIVE = 640;
+    parameter H_FP     = 16;  // Front Porch
+    parameter H_SYNC   = 96;  // Sync Pulse
+    parameter H_BP     = 48;  // Back Porch
+    parameter H_TOTAL  = 800; // Total pixels per line
+
+    parameter V_ACTIVE = 480;
+    parameter V_FP     = 10;  // Front Porch
+    parameter V_SYNC   = 2;   // Sync Pulse
+    parameter V_BP     = 33;  // Back Porch
+    parameter V_TOTAL  = 525; // Total lines per frame
+
+    reg [9:0] h_count = 0;
+    reg [9:0] v_count = 0;
+
+    always @(posedge clk_25 or posedge reset) begin
+        if (reset) begin
+            h_count <= 0;
+            v_count <= 0;
+            VGA_HS  <= 1'b1;
+            VGA_VS  <= 1'b1;
+            VGA_R   <= 4'b0000;
+            VGA_G   <= 4'b0000;
+            VGA_B   <= 4'b0000;
+        end else begin
+            // 1. Horizontal Counter
+            if (h_count == H_TOTAL - 1) begin
+                h_count <= 0;
+                // 2. Vertical Counter (increments only when a row finishes)
+                if (v_count == V_TOTAL - 1) begin
+                    v_count <= 0;
+                end else begin
+                    v_count <= v_count + 1;
+                end
+            end else begin
+                h_count <= h_count + 1;
+            end
+
+            // 3. Generate Sync Pulses (Active Low for 640x480)
+            VGA_HS <= ~((h_count >= H_ACTIVE + H_FP) && (h_count < H_ACTIVE + H_FP + H_SYNC));
+            VGA_VS <= ~((v_count >= V_ACTIVE + V_FP) && (v_count < V_ACTIVE + V_FP + V_SYNC));
+
+            // 4. Output Video Data (Only during Active region)
+            if ((h_count < H_ACTIVE) && (v_count < V_ACTIVE)) begin
+                // Draw Vertical Color Bars based on horizontal position
+                if (h_count < 80) begin
+                    {VGA_R, VGA_G, VGA_B} <= 12'hF00; // Pure Red
+                end else if (h_count < 160) begin
+                    {VGA_R, VGA_G, VGA_B} <= 12'hFF0; // Yellow
+                end else if (h_count < 240) begin
+                    {VGA_R, VGA_G, VGA_B} <= 12'h0F0; // Pure Green
+                end else if (h_count < 320) begin
+                    {VGA_R, VGA_G, VGA_B} <= 12'h0FF; // Cyan
+                end else if (h_count < 400) begin
+                    {VGA_R, VGA_G, VGA_B} <= 12'h00F; // Pure Blue
+                end else if (h_count < 480) begin
+                    {VGA_R, VGA_G, VGA_B} <= 12'hF0F; // Magenta
+                end else if (h_count < 560) begin
+                    {VGA_R, VGA_G, VGA_B} <= 12'hFFF; // White
+                end else begin
+                    {VGA_R, VGA_G, VGA_B} <= 12'h555; // Gray
+                end
+            end else begin
+                // Output must be completely black during blanking intervals!
+                {VGA_R, VGA_G, VGA_B} <= 12'h000;
+            end
+        end
+    end
+
+endmodule
