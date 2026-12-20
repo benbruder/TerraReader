@@ -1,4 +1,6 @@
 module main (
+	// Hi Professor! (if you're reading this)
+	
     input  wire        MAX10_CLK1_50, // Physical Pin P11 (50MHz Oscillator)
     input  wire        KEY0,          // Physical Pin B8 (Active-Low Reset)
     inout  wire [15:0] ARDUINO_IO,    // Arduino Interface
@@ -83,7 +85,7 @@ module main (
 
     camera_fifo cam_fifo_inst (
         .data       (cap_pixel),
-        .wrreq      (cap_we && ready && !vsync), // Only write to FIFO if Arduino says camera is configured
+        .wrreq      (cap_we && ready), // Only write to FIFO if Arduino says camera is configured
         .wrclk      (pclk),            // Camera clock domain
         
         .q          (cam_fifo_data_out),
@@ -110,9 +112,13 @@ module main (
     wire [15:0] rd_fifo_data_in;
     wire [9:0]  rd_fifo_usedw;
 
+    wire mem_frozen;
+
     sdram_master master_fsm (
         .clk               (MAX10_CLK1_50),
         .reset             (reset),
+        
+        .bus_frozen        (mem_frozen), // Catch the flag
         
         .cam_vsync         (vsync),  // Wire the Camera sync
         .vga_vsync         (VGA_VS), // Wire the VGA Monitor sync
@@ -165,7 +171,7 @@ module main (
     );
 
     // ==========================================
-    // 6. Stage 4: VGA Read FIFO (The Shock Absorber 2)
+    // 6. Stage 4: VGA Read FIFO
     // ==========================================
     wire [15:0] vga_fifo_data_out;
     wire        vga_fifo_rdreq;
@@ -203,6 +209,7 @@ module main (
     assign LEDR[0] = pll_locked;
     assign LEDR[1] = ready;
     assign LEDR[2] = vga_fifo_empty; 
-    assign LEDR[9:3] = 7'b0; 
+    assign LEDR[3] = mem_frozen;     // LED3 will ignite if Qsys dies!
+    assign LEDR[9:4] = 6'b0;    // turned off because it's annoying to have them in their dim state
 
 endmodule

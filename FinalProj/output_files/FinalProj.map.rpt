@@ -1,5 +1,5 @@
 Analysis & Synthesis report for FinalProj
-Wed May 13 03:27:49 2026
+Wed May 13 14:40:22 2026
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 
 
@@ -87,15 +87,15 @@ refer to the applicable agreement for further details.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +------------------------------------+---------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Wed May 13 03:27:49 2026       ;
+; Analysis & Synthesis Status        ; Successful - Wed May 13 14:40:21 2026       ;
 ; Quartus Prime Version              ; 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
 ; Revision Name                      ; FinalProj                                   ;
 ; Top-level Entity Name              ; main                                        ;
 ; Family                             ; MAX 10                                      ;
-; Total logic elements               ; 880                                         ;
-;     Total combinational functions  ; 690                                         ;
-;     Dedicated logic registers      ; 606                                         ;
-; Total registers                    ; 606                                         ;
+; Total logic elements               ; 943                                         ;
+;     Total combinational functions  ; 753                                         ;
+;     Dedicated logic registers      ; 646                                         ;
+; Total registers                    ; 646                                         ;
 ; Total pins                         ; 81                                          ;
 ; Total virtual pins                 ; 0                                           ;
 ; Total memory bits                  ; 28,672                                      ;
@@ -217,64 +217,64 @@ refer to the applicable agreement for further details.
 +----------------------------+-------------+
 
 
-+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Source Files Read                                                                                                                                                                                                                                   ;
-+-------------------------------------------------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------------------------------------------------+--------------+
-; File Name with User-Entered Path                                        ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                                                   ; Library      ;
-+-------------------------------------------------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------------------------------------------------+--------------+
-; sdram_system/synthesis/sdram_system.v                                   ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/sdram_system.v                                   ; sdram_system ;
-; sdram_system/synthesis/submodules/altera_reset_controller.v             ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/submodules/altera_reset_controller.v             ; sdram_system ;
-; sdram_system/synthesis/submodules/altera_reset_synchronizer.v           ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/submodules/altera_reset_synchronizer.v           ; sdram_system ;
-; sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v ; sdram_system ;
-; sample_pll.v                                                            ; yes             ; User Wizard-Generated File   ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sample_pll.v                                                            ;              ;
-; main.v                                                                  ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v                                                                  ;              ;
-; ov7670_capture.v                                                        ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/ov7670_capture.v                                                        ;              ;
-; vga_test.v                                                              ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/vga_test.v                                                              ;              ;
-; sdram_master.v                                                          ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_master.v                                                          ;              ;
-; camera_fifo.v                                                           ; yes             ; User Wizard-Generated File   ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/camera_fifo.v                                                           ;              ;
-; vga_fifo.v                                                              ; yes             ; User Wizard-Generated File   ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/vga_fifo.v                                                              ;              ;
-; altpll.tdf                                                              ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altpll.tdf                                                              ;              ;
-; aglobal181.inc                                                          ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/aglobal181.inc                                                          ;              ;
-; stratix_pll.inc                                                         ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/stratix_pll.inc                                                         ;              ;
-; stratixii_pll.inc                                                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/stratixii_pll.inc                                                       ;              ;
-; cycloneii_pll.inc                                                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/cycloneii_pll.inc                                                       ;              ;
-; db/sample_pll_altpll.v                                                  ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/sample_pll_altpll.v                                                  ;              ;
-; dcfifo.tdf                                                              ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/dcfifo.tdf                                                              ;              ;
-; lpm_counter.inc                                                         ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_counter.inc                                                         ;              ;
-; lpm_add_sub.inc                                                         ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_add_sub.inc                                                         ;              ;
-; altdpram.inc                                                            ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altdpram.inc                                                            ;              ;
-; a_graycounter.inc                                                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_graycounter.inc                                                       ;              ;
-; a_fefifo.inc                                                            ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_fefifo.inc                                                            ;              ;
-; a_gray2bin.inc                                                          ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_gray2bin.inc                                                          ;              ;
-; dffpipe.inc                                                             ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/dffpipe.inc                                                             ;              ;
-; alt_sync_fifo.inc                                                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/alt_sync_fifo.inc                                                       ;              ;
-; lpm_compare.inc                                                         ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_compare.inc                                                         ;              ;
-; altsyncram_fifo.inc                                                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram_fifo.inc                                                     ;              ;
-; db/dcfifo_o4f1.tdf                                                      ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dcfifo_o4f1.tdf                                                      ;              ;
-; db/a_gray2bin_tsa.tdf                                                   ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/a_gray2bin_tsa.tdf                                                   ;              ;
-; db/a_graycounter_q36.tdf                                                ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/a_graycounter_q36.tdf                                                ;              ;
-; db/a_graycounter_mhb.tdf                                                ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/a_graycounter_mhb.tdf                                                ;              ;
-; db/altsyncram_1i11.tdf                                                  ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/altsyncram_1i11.tdf                                                  ;              ;
-; db/dffpipe_a09.tdf                                                      ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dffpipe_a09.tdf                                                      ;              ;
-; db/alt_synch_pipe_qal.tdf                                               ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/alt_synch_pipe_qal.tdf                                               ;              ;
-; db/dffpipe_b09.tdf                                                      ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dffpipe_b09.tdf                                                      ;              ;
-; db/alt_synch_pipe_ral.tdf                                               ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/alt_synch_pipe_ral.tdf                                               ;              ;
-; db/dffpipe_c09.tdf                                                      ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dffpipe_c09.tdf                                                      ;              ;
-; db/cmpr_ei5.tdf                                                         ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/cmpr_ei5.tdf                                                         ;              ;
-; scfifo.tdf                                                              ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/scfifo.tdf                                                              ;              ;
-; a_regfifo.inc                                                           ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_regfifo.inc                                                           ;              ;
-; a_dpfifo.inc                                                            ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_dpfifo.inc                                                            ;              ;
-; a_i2fifo.inc                                                            ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_i2fifo.inc                                                            ;              ;
-; a_fffifo.inc                                                            ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_fffifo.inc                                                            ;              ;
-; a_f2fifo.inc                                                            ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_f2fifo.inc                                                            ;              ;
-; db/scfifo_tc21.tdf                                                      ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/scfifo_tc21.tdf                                                      ;              ;
-; db/a_dpfifo_4j21.tdf                                                    ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/a_dpfifo_4j21.tdf                                                    ;              ;
-; db/altsyncram_ddb1.tdf                                                  ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/altsyncram_ddb1.tdf                                                  ;              ;
-; db/cmpr_k88.tdf                                                         ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/cmpr_k88.tdf                                                         ;              ;
-; db/cntr_oka.tdf                                                         ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/cntr_oka.tdf                                                         ;              ;
-; db/cntr_cm6.tdf                                                         ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/cntr_cm6.tdf                                                         ;              ;
-; db/cntr_0ma.tdf                                                         ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/cntr_0ma.tdf                                                         ;              ;
-+-------------------------------------------------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------------------------------------------------+--------------+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                                                                                             ;
++-------------------------------------------------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------------------------------------------------------------+--------------+
+; File Name with User-Entered Path                                        ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                                                             ; Library      ;
++-------------------------------------------------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------------------------------------------------------------+--------------+
+; sdram_system/synthesis/sdram_system.v                                   ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/sdram_system.v                                   ; sdram_system ;
+; sdram_system/synthesis/submodules/altera_reset_controller.v             ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/altera_reset_controller.v             ; sdram_system ;
+; sdram_system/synthesis/submodules/altera_reset_synchronizer.v           ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/altera_reset_synchronizer.v           ; sdram_system ;
+; sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v ; sdram_system ;
+; sample_pll.v                                                            ; yes             ; User Wizard-Generated File   ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sample_pll.v                                                            ;              ;
+; main.v                                                                  ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v                                                                  ;              ;
+; ov7670_capture.v                                                        ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/ov7670_capture.v                                                        ;              ;
+; vga_test.v                                                              ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/vga_test.v                                                              ;              ;
+; sdram_master.v                                                          ; yes             ; User Verilog HDL File        ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_master.v                                                          ;              ;
+; camera_fifo.v                                                           ; yes             ; User Wizard-Generated File   ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/camera_fifo.v                                                           ;              ;
+; vga_fifo.v                                                              ; yes             ; User Wizard-Generated File   ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/vga_fifo.v                                                              ;              ;
+; altpll.tdf                                                              ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altpll.tdf                                                                        ;              ;
+; aglobal181.inc                                                          ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/aglobal181.inc                                                                    ;              ;
+; stratix_pll.inc                                                         ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/stratix_pll.inc                                                                   ;              ;
+; stratixii_pll.inc                                                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/stratixii_pll.inc                                                                 ;              ;
+; cycloneii_pll.inc                                                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/cycloneii_pll.inc                                                                 ;              ;
+; db/sample_pll_altpll.v                                                  ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/sample_pll_altpll.v                                                  ;              ;
+; dcfifo.tdf                                                              ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/dcfifo.tdf                                                                        ;              ;
+; lpm_counter.inc                                                         ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_counter.inc                                                                   ;              ;
+; lpm_add_sub.inc                                                         ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_add_sub.inc                                                                   ;              ;
+; altdpram.inc                                                            ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altdpram.inc                                                                      ;              ;
+; a_graycounter.inc                                                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_graycounter.inc                                                                 ;              ;
+; a_fefifo.inc                                                            ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_fefifo.inc                                                                      ;              ;
+; a_gray2bin.inc                                                          ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_gray2bin.inc                                                                    ;              ;
+; dffpipe.inc                                                             ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/dffpipe.inc                                                                       ;              ;
+; alt_sync_fifo.inc                                                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/alt_sync_fifo.inc                                                                 ;              ;
+; lpm_compare.inc                                                         ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_compare.inc                                                                   ;              ;
+; altsyncram_fifo.inc                                                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram_fifo.inc                                                               ;              ;
+; db/dcfifo_o4f1.tdf                                                      ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dcfifo_o4f1.tdf                                                      ;              ;
+; db/a_gray2bin_tsa.tdf                                                   ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/a_gray2bin_tsa.tdf                                                   ;              ;
+; db/a_graycounter_q36.tdf                                                ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/a_graycounter_q36.tdf                                                ;              ;
+; db/a_graycounter_mhb.tdf                                                ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/a_graycounter_mhb.tdf                                                ;              ;
+; db/altsyncram_1i11.tdf                                                  ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/altsyncram_1i11.tdf                                                  ;              ;
+; db/dffpipe_a09.tdf                                                      ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dffpipe_a09.tdf                                                      ;              ;
+; db/alt_synch_pipe_qal.tdf                                               ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/alt_synch_pipe_qal.tdf                                               ;              ;
+; db/dffpipe_b09.tdf                                                      ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dffpipe_b09.tdf                                                      ;              ;
+; db/alt_synch_pipe_ral.tdf                                               ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/alt_synch_pipe_ral.tdf                                               ;              ;
+; db/dffpipe_c09.tdf                                                      ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dffpipe_c09.tdf                                                      ;              ;
+; db/cmpr_ei5.tdf                                                         ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/cmpr_ei5.tdf                                                         ;              ;
+; scfifo.tdf                                                              ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/scfifo.tdf                                                                        ;              ;
+; a_regfifo.inc                                                           ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_regfifo.inc                                                                     ;              ;
+; a_dpfifo.inc                                                            ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_dpfifo.inc                                                                      ;              ;
+; a_i2fifo.inc                                                            ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_i2fifo.inc                                                                      ;              ;
+; a_fffifo.inc                                                            ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_fffifo.inc                                                                      ;              ;
+; a_f2fifo.inc                                                            ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_f2fifo.inc                                                                      ;              ;
+; db/scfifo_tc21.tdf                                                      ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/scfifo_tc21.tdf                                                      ;              ;
+; db/a_dpfifo_4j21.tdf                                                    ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/a_dpfifo_4j21.tdf                                                    ;              ;
+; db/altsyncram_ddb1.tdf                                                  ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/altsyncram_ddb1.tdf                                                  ;              ;
+; db/cmpr_k88.tdf                                                         ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/cmpr_k88.tdf                                                         ;              ;
+; db/cntr_oka.tdf                                                         ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/cntr_oka.tdf                                                         ;              ;
+; db/cntr_cm6.tdf                                                         ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/cntr_cm6.tdf                                                         ;              ;
+; db/cntr_0ma.tdf                                                         ; yes             ; Auto-Generated Megafunction  ; C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/cntr_0ma.tdf                                                         ;              ;
++-------------------------------------------------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------------------------------------------------------------+--------------+
 
 
 +-------------------------------------------------------------------+
@@ -282,20 +282,20 @@ refer to the applicable agreement for further details.
 +---------------------------------------------+---------------------+
 ; Resource                                    ; Usage               ;
 +---------------------------------------------+---------------------+
-; Estimated Total logic elements              ; 880                 ;
+; Estimated Total logic elements              ; 943                 ;
 ;                                             ;                     ;
-; Total combinational functions               ; 690                 ;
+; Total combinational functions               ; 753                 ;
 ; Logic element usage by number of LUT inputs ;                     ;
-;     -- 4 input functions                    ; 280                 ;
-;     -- 3 input functions                    ; 187                 ;
-;     -- <=2 input functions                  ; 223                 ;
+;     -- 4 input functions                    ; 305                 ;
+;     -- 3 input functions                    ; 181                 ;
+;     -- <=2 input functions                  ; 267                 ;
 ;                                             ;                     ;
 ; Logic elements by mode                      ;                     ;
-;     -- normal mode                          ; 522                 ;
-;     -- arithmetic mode                      ; 168                 ;
+;     -- normal mode                          ; 549                 ;
+;     -- arithmetic mode                      ; 204                 ;
 ;                                             ;                     ;
-; Total registers                             ; 606                 ;
-;     -- Dedicated logic registers            ; 606                 ;
+; Total registers                             ; 646                 ;
+;     -- Dedicated logic registers            ; 646                 ;
 ;     -- I/O registers                        ; 0                   ;
 ;                                             ;                     ;
 ; I/O pins                                    ; 81                  ;
@@ -307,9 +307,9 @@ refer to the applicable agreement for further details.
 ;     -- PLLs                                 ; 1                   ;
 ;                                             ;                     ;
 ; Maximum fan-out node                        ; MAX10_CLK1_50~input ;
-; Maximum fan-out                             ; 549                 ;
-; Total fan-out                               ; 4947                ;
-; Average fan-out                             ; 3.26                ;
+; Maximum fan-out                             ; 570                 ;
+; Total fan-out                               ; 5276                ;
+; Average fan-out                             ; 3.25                ;
 +---------------------------------------------+---------------------+
 
 
@@ -318,13 +318,13 @@ refer to the applicable agreement for further details.
 +------------------------------------------------------------------------------------------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------+--------------+
 ; Compilation Hierarchy Node                                                                                                   ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                                                                                                                                                                        ; Entity Name                                            ; Library Name ;
 +------------------------------------------------------------------------------------------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------+--------------+
-; |main                                                                                                                        ; 690 (1)             ; 606 (0)                   ; 28672       ; 0          ; 0            ; 0       ; 0         ; 81   ; 0            ; 0          ; |main                                                                                                                                                                                                      ; main                                                   ; work         ;
-;    |camera_fifo:cam_fifo_inst|                                                                                               ; 96 (0)              ; 127 (0)                   ; 16384       ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst                                                                                                                                                                            ; camera_fifo                                            ; work         ;
-;       |dcfifo:dcfifo_component|                                                                                              ; 96 (0)              ; 127 (0)                   ; 16384       ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component                                                                                                                                                    ; dcfifo                                                 ; work         ;
-;          |dcfifo_o4f1:auto_generated|                                                                                        ; 96 (17)             ; 127 (33)                  ; 16384       ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated                                                                                                                         ; dcfifo_o4f1                                            ; work         ;
+; |main                                                                                                                        ; 753 (1)             ; 646 (0)                   ; 28672       ; 0          ; 0            ; 0       ; 0         ; 81   ; 0            ; 0          ; |main                                                                                                                                                                                                      ; main                                                   ; work         ;
+;    |camera_fifo:cam_fifo_inst|                                                                                               ; 97 (0)              ; 127 (0)                   ; 16384       ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst                                                                                                                                                                            ; camera_fifo                                            ; work         ;
+;       |dcfifo:dcfifo_component|                                                                                              ; 97 (0)              ; 127 (0)                   ; 16384       ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component                                                                                                                                                    ; dcfifo                                                 ; work         ;
+;          |dcfifo_o4f1:auto_generated|                                                                                        ; 97 (16)             ; 127 (33)                  ; 16384       ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated                                                                                                                         ; dcfifo_o4f1                                            ; work         ;
 ;             |a_gray2bin_tsa:rdptr_g_gray2bin|                                                                                ; 10 (10)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_gray2bin_tsa:rdptr_g_gray2bin                                                                                         ; a_gray2bin_tsa                                         ; work         ;
 ;             |a_gray2bin_tsa:rs_dgwp_gray2bin|                                                                                ; 10 (10)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_gray2bin_tsa:rs_dgwp_gray2bin                                                                                         ; a_gray2bin_tsa                                         ; work         ;
-;             |a_graycounter_mhb:wrptr_g1p|                                                                                    ; 23 (23)             ; 15 (15)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_graycounter_mhb:wrptr_g1p                                                                                             ; a_graycounter_mhb                                      ; work         ;
+;             |a_graycounter_mhb:wrptr_g1p|                                                                                    ; 25 (25)             ; 15 (15)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_graycounter_mhb:wrptr_g1p                                                                                             ; a_graycounter_mhb                                      ; work         ;
 ;             |a_graycounter_q36:rdptr_g1p|                                                                                    ; 22 (22)             ; 15 (15)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_graycounter_q36:rdptr_g1p                                                                                             ; a_graycounter_q36                                      ; work         ;
 ;             |alt_synch_pipe_qal:rs_dgwp|                                                                                     ; 0 (0)               ; 22 (0)                    ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_qal:rs_dgwp                                                                                              ; alt_synch_pipe_qal                                     ; work         ;
 ;                |dffpipe_b09:dffpipe13|                                                                                       ; 0 (0)               ; 22 (22)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_qal:rs_dgwp|dffpipe_b09:dffpipe13                                                                        ; dffpipe_b09                                            ; work         ;
@@ -335,11 +335,11 @@ refer to the applicable agreement for further details.
 ;             |cmpr_ei5:wrfull_eq_comp|                                                                                        ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|cmpr_ei5:wrfull_eq_comp                                                                                                 ; cmpr_ei5                                               ; work         ;
 ;             |dffpipe_a09:rs_brp|                                                                                             ; 0 (0)               ; 10 (10)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|dffpipe_a09:rs_brp                                                                                                      ; dffpipe_a09                                            ; work         ;
 ;             |dffpipe_a09:rs_bwp|                                                                                             ; 0 (0)               ; 10 (10)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|dffpipe_a09:rs_bwp                                                                                                      ; dffpipe_a09                                            ; work         ;
-;    |ov7670_capture:capture_inst|                                                                                             ; 2 (2)               ; 26 (26)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|ov7670_capture:capture_inst                                                                                                                                                                          ; ov7670_capture                                         ; work         ;
+;    |ov7670_capture:capture_inst|                                                                                             ; 32 (32)             ; 45 (45)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|ov7670_capture:capture_inst                                                                                                                                                                          ; ov7670_capture                                         ; work         ;
 ;    |sample_pll:pll_inst|                                                                                                     ; 1 (0)               ; 1 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|sample_pll:pll_inst                                                                                                                                                                                  ; sample_pll                                             ; work         ;
 ;       |altpll:altpll_component|                                                                                              ; 1 (0)               ; 1 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|sample_pll:pll_inst|altpll:altpll_component                                                                                                                                                          ; altpll                                                 ; work         ;
 ;          |sample_pll_altpll:auto_generated|                                                                                  ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|sample_pll:pll_inst|altpll:altpll_component|sample_pll_altpll:auto_generated                                                                                                                         ; sample_pll_altpll                                      ; work         ;
-;    |sdram_master:master_fsm|                                                                                                 ; 215 (215)           ; 136 (136)                 ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|sdram_master:master_fsm                                                                                                                                                                              ; sdram_master                                           ; work         ;
+;    |sdram_master:master_fsm|                                                                                                 ; 247 (247)           ; 157 (157)                 ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|sdram_master:master_fsm                                                                                                                                                                              ; sdram_master                                           ; work         ;
 ;    |sdram_system:qsys_sdram|                                                                                                 ; 263 (0)             ; 236 (0)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|sdram_system:qsys_sdram                                                                                                                                                                              ; sdram_system                                           ; sdram_system ;
 ;       |altera_reset_controller:rst_controller|                                                                               ; 0 (0)               ; 3 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|sdram_system:qsys_sdram|altera_reset_controller:rst_controller                                                                                                                                       ; altera_reset_controller                                ; sdram_system ;
 ;          |altera_reset_synchronizer:alt_rst_sync_uq1|                                                                        ; 0 (0)               ; 3 (3)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |main|sdram_system:qsys_sdram|altera_reset_controller:rst_controller|altera_reset_synchronizer:alt_rst_sync_uq1                                                                                            ; altera_reset_synchronizer                              ; sdram_system ;
@@ -462,7 +462,6 @@ Encoding Type:  One-Hot
 ; Register Name                                                                                                                                    ; Protected by Synthesis Attribute or Preserve Register Assignment ; Not to be Touched by Netlist Optimizations ;
 +--------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------+--------------------------------------------+
 ; sdram_system:qsys_sdram|altera_reset_controller:rst_controller|altera_reset_synchronizer:alt_rst_sync_uq1|altera_reset_synchronizer_int_chain[0] ; yes                                                              ; yes                                        ;
-; sdram_system:qsys_sdram|altera_reset_controller:rst_controller|altera_reset_synchronizer:alt_rst_sync_uq1|altera_reset_synchronizer_int_chain[1] ; yes                                                              ; yes                                        ;
 ; camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_qal:rs_dgwp|dffpipe_b09:dffpipe13|dffe15a[10]        ; yes                                                              ; yes                                        ;
 ; camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_qal:rs_dgwp|dffpipe_b09:dffpipe13|dffe15a[9]         ; yes                                                              ; yes                                        ;
 ; camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_qal:rs_dgwp|dffpipe_b09:dffpipe13|dffe15a[8]         ; yes                                                              ; yes                                        ;
@@ -474,6 +473,7 @@ Encoding Type:  One-Hot
 ; camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_qal:rs_dgwp|dffpipe_b09:dffpipe13|dffe15a[2]         ; yes                                                              ; yes                                        ;
 ; camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_qal:rs_dgwp|dffpipe_b09:dffpipe13|dffe15a[1]         ; yes                                                              ; yes                                        ;
 ; camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_qal:rs_dgwp|dffpipe_b09:dffpipe13|dffe15a[0]         ; yes                                                              ; yes                                        ;
+; sdram_system:qsys_sdram|altera_reset_controller:rst_controller|altera_reset_synchronizer:alt_rst_sync_uq1|altera_reset_synchronizer_int_chain[1] ; yes                                                              ; yes                                        ;
 ; camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_qal:rs_dgwp|dffpipe_b09:dffpipe13|dffe14a[10]        ; yes                                                              ; yes                                        ;
 ; camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_qal:rs_dgwp|dffpipe_b09:dffpipe13|dffe14a[9]         ; yes                                                              ; yes                                        ;
 ; camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_qal:rs_dgwp|dffpipe_b09:dffpipe13|dffe14a[8]         ; yes                                                              ; yes                                        ;
@@ -570,12 +570,12 @@ Encoding Type:  One-Hot
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 606   ;
-; Number of registers using Synchronous Clear  ; 90    ;
+; Total registers                              ; 646   ;
+; Number of registers using Synchronous Clear  ; 131   ;
 ; Number of registers using Synchronous Load   ; 19    ;
-; Number of registers using Asynchronous Clear ; 268   ;
+; Number of registers using Asynchronous Clear ; 289   ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 386   ;
+; Number of registers using Clock Enable       ; 405   ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
@@ -607,8 +607,8 @@ Encoding Type:  One-Hot
 ; sdram_master:master_fsm|prev_vga_vsync                                                                                                            ; 2       ;
 ; camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_graycounter_q36:rdptr_g1p|counter5a0                               ; 7       ;
 ; camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_graycounter_q36:rdptr_g1p|parity6                                  ; 4       ;
-; camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_graycounter_mhb:wrptr_g1p|counter8a0                               ; 8       ;
-; camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_graycounter_mhb:wrptr_g1p|parity9                                  ; 2       ;
+; camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_graycounter_mhb:wrptr_g1p|counter8a0                               ; 7       ;
+; camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_graycounter_mhb:wrptr_g1p|parity9                                  ; 5       ;
 ; Total number of inverted registers = 24                                                                                                           ;         ;
 +---------------------------------------------------------------------------------------------------------------------------------------------------+---------+
 
@@ -618,27 +618,28 @@ Encoding Type:  One-Hot
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 ; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                                                                                                                            ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; 3:1                ; 12 bits   ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; Yes        ; |main|vga_test:vga_inst|VGA_G[1]                                                                                                                                                                                      ;
-; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |main|ov7670_capture:capture_inst|byte_state                                                                                                                                                                          ;
-; 3:1                ; 12 bits   ; 24 LEs        ; 12 LEs               ; 12 LEs                 ; Yes        ; |main|sdram_master:master_fsm|vsync_debounce[9]                                                                                                                                                                       ;
-; 4:1                ; 25 bits   ; 50 LEs        ; 25 LEs               ; 25 LEs                 ; Yes        ; |main|sdram_master:master_fsm|read_address[17]                                                                                                                                                                        ;
-; 4:1                ; 25 bits   ; 50 LEs        ; 25 LEs               ; 25 LEs                 ; Yes        ; |main|sdram_master:master_fsm|write_address[6]                                                                                                                                                                        ;
+; 3:1                ; 12 bits   ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; Yes        ; |main|vga_test:vga_inst|VGA_B[0]                                                                                                                                                                                      ;
+; 3:1                ; 9 bits    ; 18 LEs        ; 9 LEs                ; 9 LEs                  ; Yes        ; |main|ov7670_capture:capture_inst|y_pos[1]                                                                                                                                                                            ;
+; 3:1                ; 12 bits   ; 24 LEs        ; 12 LEs               ; 12 LEs                 ; Yes        ; |main|sdram_master:master_fsm|vsync_debounce[3]                                                                                                                                                                       ;
+; 4:1                ; 25 bits   ; 50 LEs        ; 25 LEs               ; 25 LEs                 ; Yes        ; |main|sdram_master:master_fsm|read_address[13]                                                                                                                                                                        ;
+; 4:1                ; 25 bits   ; 50 LEs        ; 25 LEs               ; 25 LEs                 ; Yes        ; |main|sdram_master:master_fsm|write_address[14]                                                                                                                                                                       ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |main|ov7670_capture:capture_inst|x_pos[9]                                                                                                                                                                            ;
 ; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|m_dqm[0]                                                                                                                     ;
-; 6:1                ; 2 bits    ; 8 LEs         ; 0 LEs                ; 8 LEs                  ; Yes        ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|sdram_system_new_sdram_controller_0_input_efifo_module:the_sdram_system_new_sdram_controller_0_input_efifo_module|entries[1] ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 0 LEs                ; 8 LEs                  ; Yes        ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|sdram_system_new_sdram_controller_0_input_efifo_module:the_sdram_system_new_sdram_controller_0_input_efifo_module|entries[0] ;
 ; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|m_bank[1]                                                                                                                    ;
 ; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|i_count[1]                                                                                                                   ;
-; 6:1                ; 3 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|m_addr[10]                                                                                                                   ;
+; 6:1                ; 3 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|m_addr[11]                                                                                                                   ;
 ; 5:1                ; 16 bits   ; 48 LEs        ; 16 LEs               ; 32 LEs                 ; Yes        ; |main|sdram_master:master_fsm|watchdog[14]                                                                                                                                                                            ;
 ; 7:1                ; 2 bits    ; 8 LEs         ; 6 LEs                ; 2 LEs                  ; Yes        ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|m_addr[4]                                                                                                                    ;
 ; 7:1                ; 7 bits    ; 28 LEs        ; 21 LEs               ; 7 LEs                  ; Yes        ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|m_addr[1]                                                                                                                    ;
 ; 6:1                ; 10 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |main|sdram_master:master_fsm|burst_count[4]                                                                                                                                                                          ;
-; 7:1                ; 41 bits   ; 164 LEs       ; 0 LEs                ; 164 LEs                ; Yes        ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|active_addr[24]                                                                                                              ;
-; 5:1                ; 10 bits   ; 30 LEs        ; 20 LEs               ; 10 LEs                 ; Yes        ; |main|sdram_master:master_fsm|pending_reads[7]                                                                                                                                                                        ;
-; 4:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; Yes        ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|m_data[11]                                                                                                                   ;
-; 10:1               ; 2 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; No         ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|Selector35                                                                                                                   ;
-; 14:1               ; 4 bits    ; 36 LEs        ; 20 LEs               ; 16 LEs                 ; No         ; |main|sdram_master:master_fsm|Selector14                                                                                                                                                                              ;
-; 14:1               ; 2 bits    ; 18 LEs        ; 10 LEs               ; 8 LEs                  ; No         ; |main|sdram_master:master_fsm|Selector13                                                                                                                                                                              ;
-; 16:1               ; 2 bits    ; 20 LEs        ; 8 LEs                ; 12 LEs                 ; No         ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|Selector28                                                                                                                   ;
+; 7:1                ; 41 bits   ; 164 LEs       ; 0 LEs                ; 164 LEs                ; Yes        ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|active_data[13]                                                                                                              ;
+; 5:1                ; 10 bits   ; 30 LEs        ; 20 LEs               ; 10 LEs                 ; Yes        ; |main|sdram_master:master_fsm|pending_reads[4]                                                                                                                                                                        ;
+; 4:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; Yes        ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|m_data[14]                                                                                                                   ;
+; 10:1               ; 2 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; No         ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|Selector34                                                                                                                   ;
+; 14:1               ; 4 bits    ; 36 LEs        ; 20 LEs               ; 16 LEs                 ; No         ; |main|sdram_master:master_fsm|Selector10                                                                                                                                                                              ;
+; 14:1               ; 2 bits    ; 18 LEs        ; 10 LEs               ; 8 LEs                  ; No         ; |main|sdram_master:master_fsm|Selector11                                                                                                                                                                              ;
+; 16:1               ; 2 bits    ; 20 LEs        ; 8 LEs                ; 12 LEs                 ; No         ; |main|sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|Selector27                                                                                                                   ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 
@@ -1550,30 +1551,32 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
 ; boundary_port         ; 81                          ;
-; cycloneiii_ff         ; 606                         ;
-;     CLR               ; 104                         ;
-;     CLR SCLR          ; 2                           ;
+; cycloneiii_ff         ; 646                         ;
+;     CLR               ; 105                         ;
+;     CLR SCLR          ; 22                          ;
 ;     ENA               ; 224                         ;
 ;     ENA CLR           ; 55                          ;
 ;     ENA CLR SCLR      ; 88                          ;
 ;     ENA CLR SLD       ; 19                          ;
-;     plain             ; 114                         ;
+;     ENA SCLR          ; 19                          ;
+;     SCLR              ; 2                           ;
+;     plain             ; 112                         ;
 ; cycloneiii_io_obuf    ; 32                          ;
-; cycloneiii_lcell_comb ; 698                         ;
-;     arith             ; 168                         ;
-;         2 data inputs ; 141                         ;
-;         3 data inputs ; 27                          ;
-;     normal            ; 530                         ;
+; cycloneiii_lcell_comb ; 761                         ;
+;     arith             ; 204                         ;
+;         2 data inputs ; 176                         ;
+;         3 data inputs ; 28                          ;
+;     normal            ; 557                         ;
 ;         0 data inputs ; 2                           ;
-;         1 data inputs ; 30                          ;
-;         2 data inputs ; 58                          ;
-;         3 data inputs ; 160                         ;
-;         4 data inputs ; 280                         ;
+;         1 data inputs ; 33                          ;
+;         2 data inputs ; 64                          ;
+;         3 data inputs ; 153                         ;
+;         4 data inputs ; 305                         ;
 ; cycloneiii_pll        ; 1                           ;
 ; cycloneiii_ram_block  ; 28                          ;
 ;                       ;                             ;
-; Max LUT depth         ; 10.00                       ;
-; Average LUT depth     ; 3.07                        ;
+; Max LUT depth         ; 9.00                        ;
+; Average LUT depth     ; 2.98                        ;
 +-----------------------+-----------------------------+
 
 
@@ -1592,41 +1595,41 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
-    Info: Processing started: Wed May 13 03:27:39 2026
+    Info: Processing started: Wed May 13 14:40:12 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off FinalProj -c FinalProj
 Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
 Info (12021): Found 1 design units, including 1 entities, in source file sdram_system/synthesis/sdram_system.v
-    Info (12023): Found entity 1: sdram_system File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/sdram_system.v Line: 6
+    Info (12023): Found entity 1: sdram_system File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/sdram_system.v Line: 6
 Info (12021): Found 1 design units, including 1 entities, in source file sdram_system/synthesis/submodules/altera_reset_controller.v
-    Info (12023): Found entity 1: altera_reset_controller File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/submodules/altera_reset_controller.v Line: 42
+    Info (12023): Found entity 1: altera_reset_controller File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/altera_reset_controller.v Line: 42
 Info (12021): Found 1 design units, including 1 entities, in source file sdram_system/synthesis/submodules/altera_reset_synchronizer.v
-    Info (12023): Found entity 1: altera_reset_synchronizer File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/submodules/altera_reset_synchronizer.v Line: 24
+    Info (12023): Found entity 1: altera_reset_synchronizer File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/altera_reset_synchronizer.v Line: 24
 Info (12021): Found 2 design units, including 2 entities, in source file sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v
-    Info (12023): Found entity 1: sdram_system_new_sdram_controller_0_input_efifo_module File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v Line: 21
-    Info (12023): Found entity 2: sdram_system_new_sdram_controller_0 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v Line: 159
+    Info (12023): Found entity 1: sdram_system_new_sdram_controller_0_input_efifo_module File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v Line: 21
+    Info (12023): Found entity 2: sdram_system_new_sdram_controller_0 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v Line: 159
 Info (12021): Found 1 design units, including 1 entities, in source file sample_pll.v
-    Info (12023): Found entity 1: sample_pll File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sample_pll.v Line: 39
+    Info (12023): Found entity 1: sample_pll File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sample_pll.v Line: 39
 Info (12021): Found 1 design units, including 1 entities, in source file main.v
-    Info (12023): Found entity 1: main File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 1
+    Info (12023): Found entity 1: main File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file ov7670_capture.v
-    Info (12023): Found entity 1: ov7670_capture File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/ov7670_capture.v Line: 1
+    Info (12023): Found entity 1: ov7670_capture File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/ov7670_capture.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file vga_test.v
-    Info (12023): Found entity 1: vga_test File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/vga_test.v Line: 1
+    Info (12023): Found entity 1: vga_test File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/vga_test.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file sdram_master.v
-    Info (12023): Found entity 1: sdram_master File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_master.v Line: 1
+    Info (12023): Found entity 1: sdram_master File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_master.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file camera_fifo.v
-    Info (12023): Found entity 1: camera_fifo File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/camera_fifo.v Line: 39
+    Info (12023): Found entity 1: camera_fifo File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/camera_fifo.v Line: 39
 Info (12021): Found 1 design units, including 1 entities, in source file vga_fifo.v
-    Info (12023): Found entity 1: vga_fifo File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/vga_fifo.v Line: 39
-Warning (10037): Verilog HDL or VHDL warning at sdram_system_new_sdram_controller_0.v(318): conditional expression evaluates to a constant File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v Line: 318
-Warning (10037): Verilog HDL or VHDL warning at sdram_system_new_sdram_controller_0.v(328): conditional expression evaluates to a constant File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v Line: 328
-Warning (10037): Verilog HDL or VHDL warning at sdram_system_new_sdram_controller_0.v(338): conditional expression evaluates to a constant File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v Line: 338
-Warning (10037): Verilog HDL or VHDL warning at sdram_system_new_sdram_controller_0.v(682): conditional expression evaluates to a constant File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v Line: 682
+    Info (12023): Found entity 1: vga_fifo File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/vga_fifo.v Line: 39
+Warning (10037): Verilog HDL or VHDL warning at sdram_system_new_sdram_controller_0.v(318): conditional expression evaluates to a constant File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v Line: 318
+Warning (10037): Verilog HDL or VHDL warning at sdram_system_new_sdram_controller_0.v(328): conditional expression evaluates to a constant File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v Line: 328
+Warning (10037): Verilog HDL or VHDL warning at sdram_system_new_sdram_controller_0.v(338): conditional expression evaluates to a constant File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v Line: 338
+Warning (10037): Verilog HDL or VHDL warning at sdram_system_new_sdram_controller_0.v(682): conditional expression evaluates to a constant File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v Line: 682
 Info (12127): Elaborating entity "main" for the top level hierarchy
-Info (12128): Elaborating entity "sample_pll" for hierarchy "sample_pll:pll_inst" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 55
-Info (12128): Elaborating entity "altpll" for hierarchy "sample_pll:pll_inst|altpll:altpll_component" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sample_pll.v Line: 107
-Info (12130): Elaborated megafunction instantiation "sample_pll:pll_inst|altpll:altpll_component" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sample_pll.v Line: 107
-Info (12133): Instantiated megafunction "sample_pll:pll_inst|altpll:altpll_component" with the following parameter: File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sample_pll.v Line: 107
+Info (12128): Elaborating entity "sample_pll" for hierarchy "sample_pll:pll_inst" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 55
+Info (12128): Elaborating entity "altpll" for hierarchy "sample_pll:pll_inst|altpll:altpll_component" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sample_pll.v Line: 107
+Info (12130): Elaborated megafunction instantiation "sample_pll:pll_inst|altpll:altpll_component" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sample_pll.v Line: 107
+Info (12133): Instantiated megafunction "sample_pll:pll_inst|altpll:altpll_component" with the following parameter: File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sample_pll.v Line: 107
     Info (12134): Parameter "bandwidth_type" = "AUTO"
     Info (12134): Parameter "clk0_divide_by" = "25"
     Info (12134): Parameter "clk0_duty_cycle" = "50"
@@ -1687,15 +1690,13 @@ Info (12133): Instantiated megafunction "sample_pll:pll_inst|altpll:altpll_compo
     Info (12134): Parameter "self_reset_on_loss_lock" = "OFF"
     Info (12134): Parameter "width_clock" = "5"
 Info (12021): Found 1 design units, including 1 entities, in source file db/sample_pll_altpll.v
-    Info (12023): Found entity 1: sample_pll_altpll File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/sample_pll_altpll.v Line: 30
+    Info (12023): Found entity 1: sample_pll_altpll File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/sample_pll_altpll.v Line: 30
 Info (12128): Elaborating entity "sample_pll_altpll" for hierarchy "sample_pll:pll_inst|altpll:altpll_component|sample_pll_altpll:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altpll.tdf Line: 897
-Info (12128): Elaborating entity "ov7670_capture" for hierarchy "ov7670_capture:capture_inst" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 74
-Warning (10230): Verilog HDL assignment warning at ov7670_capture.v(46): truncated value with size 32 to match size of target (10) File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/ov7670_capture.v Line: 46
-Warning (10230): Verilog HDL assignment warning at ov7670_capture.v(56): truncated value with size 32 to match size of target (9) File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/ov7670_capture.v Line: 56
-Info (12128): Elaborating entity "camera_fifo" for hierarchy "camera_fifo:cam_fifo_inst" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 94
-Info (12128): Elaborating entity "dcfifo" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/camera_fifo.v Line: 83
-Info (12130): Elaborated megafunction instantiation "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/camera_fifo.v Line: 83
-Info (12133): Instantiated megafunction "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component" with the following parameter: File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/camera_fifo.v Line: 83
+Info (12128): Elaborating entity "ov7670_capture" for hierarchy "ov7670_capture:capture_inst" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 74
+Info (12128): Elaborating entity "camera_fifo" for hierarchy "camera_fifo:cam_fifo_inst" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 94
+Info (12128): Elaborating entity "dcfifo" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/camera_fifo.v Line: 83
+Info (12130): Elaborated megafunction instantiation "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/camera_fifo.v Line: 83
+Info (12133): Instantiated megafunction "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component" with the following parameter: File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/camera_fifo.v Line: 83
     Info (12134): Parameter "intended_device_family" = "MAX 10"
     Info (12134): Parameter "lpm_numwords" = "1024"
     Info (12134): Parameter "lpm_showahead" = "ON"
@@ -1708,50 +1709,50 @@ Info (12133): Instantiated megafunction "camera_fifo:cam_fifo_inst|dcfifo:dcfifo
     Info (12134): Parameter "use_eab" = "ON"
     Info (12134): Parameter "wrsync_delaypipe" = "4"
 Info (12021): Found 1 design units, including 1 entities, in source file db/dcfifo_o4f1.tdf
-    Info (12023): Found entity 1: dcfifo_o4f1 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dcfifo_o4f1.tdf Line: 40
+    Info (12023): Found entity 1: dcfifo_o4f1 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dcfifo_o4f1.tdf Line: 40
 Info (12128): Elaborating entity "dcfifo_o4f1" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/dcfifo.tdf Line: 190
 Info (12021): Found 1 design units, including 1 entities, in source file db/a_gray2bin_tsa.tdf
-    Info (12023): Found entity 1: a_gray2bin_tsa File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/a_gray2bin_tsa.tdf Line: 22
-Info (12128): Elaborating entity "a_gray2bin_tsa" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_gray2bin_tsa:rdptr_g_gray2bin" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dcfifo_o4f1.tdf Line: 53
+    Info (12023): Found entity 1: a_gray2bin_tsa File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/a_gray2bin_tsa.tdf Line: 22
+Info (12128): Elaborating entity "a_gray2bin_tsa" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_gray2bin_tsa:rdptr_g_gray2bin" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dcfifo_o4f1.tdf Line: 53
 Info (12021): Found 1 design units, including 1 entities, in source file db/a_graycounter_q36.tdf
-    Info (12023): Found entity 1: a_graycounter_q36 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/a_graycounter_q36.tdf Line: 24
-Info (12128): Elaborating entity "a_graycounter_q36" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_graycounter_q36:rdptr_g1p" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dcfifo_o4f1.tdf Line: 55
+    Info (12023): Found entity 1: a_graycounter_q36 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/a_graycounter_q36.tdf Line: 24
+Info (12128): Elaborating entity "a_graycounter_q36" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_graycounter_q36:rdptr_g1p" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dcfifo_o4f1.tdf Line: 55
 Info (12021): Found 1 design units, including 1 entities, in source file db/a_graycounter_mhb.tdf
-    Info (12023): Found entity 1: a_graycounter_mhb File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/a_graycounter_mhb.tdf Line: 24
-Info (12128): Elaborating entity "a_graycounter_mhb" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_graycounter_mhb:wrptr_g1p" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dcfifo_o4f1.tdf Line: 56
+    Info (12023): Found entity 1: a_graycounter_mhb File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/a_graycounter_mhb.tdf Line: 24
+Info (12128): Elaborating entity "a_graycounter_mhb" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|a_graycounter_mhb:wrptr_g1p" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dcfifo_o4f1.tdf Line: 56
 Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_1i11.tdf
-    Info (12023): Found entity 1: altsyncram_1i11 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/altsyncram_1i11.tdf Line: 27
-Info (12128): Elaborating entity "altsyncram_1i11" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|altsyncram_1i11:fifo_ram" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dcfifo_o4f1.tdf Line: 57
+    Info (12023): Found entity 1: altsyncram_1i11 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/altsyncram_1i11.tdf Line: 27
+Info (12128): Elaborating entity "altsyncram_1i11" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|altsyncram_1i11:fifo_ram" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dcfifo_o4f1.tdf Line: 57
 Info (12021): Found 1 design units, including 1 entities, in source file db/dffpipe_a09.tdf
-    Info (12023): Found entity 1: dffpipe_a09 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dffpipe_a09.tdf Line: 24
-Info (12128): Elaborating entity "dffpipe_a09" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|dffpipe_a09:rs_brp" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dcfifo_o4f1.tdf Line: 64
+    Info (12023): Found entity 1: dffpipe_a09 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dffpipe_a09.tdf Line: 24
+Info (12128): Elaborating entity "dffpipe_a09" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|dffpipe_a09:rs_brp" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dcfifo_o4f1.tdf Line: 64
 Info (12021): Found 1 design units, including 1 entities, in source file db/alt_synch_pipe_qal.tdf
-    Info (12023): Found entity 1: alt_synch_pipe_qal File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/alt_synch_pipe_qal.tdf Line: 26
-Info (12128): Elaborating entity "alt_synch_pipe_qal" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_qal:rs_dgwp" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dcfifo_o4f1.tdf Line: 66
+    Info (12023): Found entity 1: alt_synch_pipe_qal File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/alt_synch_pipe_qal.tdf Line: 26
+Info (12128): Elaborating entity "alt_synch_pipe_qal" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_qal:rs_dgwp" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dcfifo_o4f1.tdf Line: 66
 Info (12021): Found 1 design units, including 1 entities, in source file db/dffpipe_b09.tdf
-    Info (12023): Found entity 1: dffpipe_b09 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dffpipe_b09.tdf Line: 24
-Info (12128): Elaborating entity "dffpipe_b09" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_qal:rs_dgwp|dffpipe_b09:dffpipe13" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/alt_synch_pipe_qal.tdf Line: 33
+    Info (12023): Found entity 1: dffpipe_b09 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dffpipe_b09.tdf Line: 24
+Info (12128): Elaborating entity "dffpipe_b09" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_qal:rs_dgwp|dffpipe_b09:dffpipe13" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/alt_synch_pipe_qal.tdf Line: 33
 Info (12021): Found 1 design units, including 1 entities, in source file db/alt_synch_pipe_ral.tdf
-    Info (12023): Found entity 1: alt_synch_pipe_ral File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/alt_synch_pipe_ral.tdf Line: 26
-Info (12128): Elaborating entity "alt_synch_pipe_ral" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_ral:ws_dgrp" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dcfifo_o4f1.tdf Line: 67
+    Info (12023): Found entity 1: alt_synch_pipe_ral File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/alt_synch_pipe_ral.tdf Line: 26
+Info (12128): Elaborating entity "alt_synch_pipe_ral" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_ral:ws_dgrp" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dcfifo_o4f1.tdf Line: 67
 Info (12021): Found 1 design units, including 1 entities, in source file db/dffpipe_c09.tdf
-    Info (12023): Found entity 1: dffpipe_c09 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dffpipe_c09.tdf Line: 24
-Info (12128): Elaborating entity "dffpipe_c09" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_ral:ws_dgrp|dffpipe_c09:dffpipe16" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/alt_synch_pipe_ral.tdf Line: 33
+    Info (12023): Found entity 1: dffpipe_c09 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dffpipe_c09.tdf Line: 24
+Info (12128): Elaborating entity "dffpipe_c09" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|alt_synch_pipe_ral:ws_dgrp|dffpipe_c09:dffpipe16" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/alt_synch_pipe_ral.tdf Line: 33
 Info (12021): Found 1 design units, including 1 entities, in source file db/cmpr_ei5.tdf
-    Info (12023): Found entity 1: cmpr_ei5 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/cmpr_ei5.tdf Line: 22
-Info (12128): Elaborating entity "cmpr_ei5" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|cmpr_ei5:rdempty_eq_comp" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/dcfifo_o4f1.tdf Line: 71
-Info (12128): Elaborating entity "sdram_master" for hierarchy "sdram_master:master_fsm" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 138
-Info (10264): Verilog HDL Case Statement information at sdram_master.v(85): all case item expressions in this case statement are onehot File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_master.v Line: 85
-Info (12128): Elaborating entity "sdram_system" for hierarchy "sdram_system:qsys_sdram" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 165
-Info (12128): Elaborating entity "sdram_system_new_sdram_controller_0" for hierarchy "sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/sdram_system.v Line: 52
-Info (12128): Elaborating entity "sdram_system_new_sdram_controller_0_input_efifo_module" for hierarchy "sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|sdram_system_new_sdram_controller_0_input_efifo_module:the_sdram_system_new_sdram_controller_0_input_efifo_module" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v Line: 298
-Info (12128): Elaborating entity "altera_reset_controller" for hierarchy "sdram_system:qsys_sdram|altera_reset_controller:rst_controller" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/sdram_system.v Line: 115
-Info (12128): Elaborating entity "altera_reset_synchronizer" for hierarchy "sdram_system:qsys_sdram|altera_reset_controller:rst_controller|altera_reset_synchronizer:alt_rst_sync_uq1" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/submodules/altera_reset_controller.v Line: 208
-Info (12128): Elaborating entity "altera_reset_synchronizer" for hierarchy "sdram_system:qsys_sdram|altera_reset_controller:rst_controller|altera_reset_synchronizer:alt_rst_req_sync_uq1" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/sdram_system/synthesis/submodules/altera_reset_controller.v Line: 220
-Info (12128): Elaborating entity "vga_fifo" for hierarchy "vga_fifo:vga_fifo_inst" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 182
-Info (12128): Elaborating entity "scfifo" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/vga_fifo.v Line: 80
-Info (12130): Elaborated megafunction instantiation "vga_fifo:vga_fifo_inst|scfifo:scfifo_component" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/vga_fifo.v Line: 80
-Info (12133): Instantiated megafunction "vga_fifo:vga_fifo_inst|scfifo:scfifo_component" with the following parameter: File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/vga_fifo.v Line: 80
+    Info (12023): Found entity 1: cmpr_ei5 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/cmpr_ei5.tdf Line: 22
+Info (12128): Elaborating entity "cmpr_ei5" for hierarchy "camera_fifo:cam_fifo_inst|dcfifo:dcfifo_component|dcfifo_o4f1:auto_generated|cmpr_ei5:rdempty_eq_comp" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/dcfifo_o4f1.tdf Line: 71
+Info (12128): Elaborating entity "sdram_master" for hierarchy "sdram_master:master_fsm" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 142
+Info (10264): Verilog HDL Case Statement information at sdram_master.v(86): all case item expressions in this case statement are onehot File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_master.v Line: 86
+Info (12128): Elaborating entity "sdram_system" for hierarchy "sdram_system:qsys_sdram" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 169
+Info (12128): Elaborating entity "sdram_system_new_sdram_controller_0" for hierarchy "sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/sdram_system.v Line: 52
+Info (12128): Elaborating entity "sdram_system_new_sdram_controller_0_input_efifo_module" for hierarchy "sdram_system:qsys_sdram|sdram_system_new_sdram_controller_0:new_sdram_controller_0|sdram_system_new_sdram_controller_0_input_efifo_module:the_sdram_system_new_sdram_controller_0_input_efifo_module" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/sdram_system_new_sdram_controller_0.v Line: 298
+Info (12128): Elaborating entity "altera_reset_controller" for hierarchy "sdram_system:qsys_sdram|altera_reset_controller:rst_controller" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/sdram_system.v Line: 115
+Info (12128): Elaborating entity "altera_reset_synchronizer" for hierarchy "sdram_system:qsys_sdram|altera_reset_controller:rst_controller|altera_reset_synchronizer:alt_rst_sync_uq1" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/altera_reset_controller.v Line: 208
+Info (12128): Elaborating entity "altera_reset_synchronizer" for hierarchy "sdram_system:qsys_sdram|altera_reset_controller:rst_controller|altera_reset_synchronizer:alt_rst_req_sync_uq1" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/altera_reset_controller.v Line: 220
+Info (12128): Elaborating entity "vga_fifo" for hierarchy "vga_fifo:vga_fifo_inst" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 186
+Info (12128): Elaborating entity "scfifo" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/vga_fifo.v Line: 80
+Info (12130): Elaborated megafunction instantiation "vga_fifo:vga_fifo_inst|scfifo:scfifo_component" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/vga_fifo.v Line: 80
+Info (12133): Instantiated megafunction "vga_fifo:vga_fifo_inst|scfifo:scfifo_component" with the following parameter: File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/vga_fifo.v Line: 80
     Info (12134): Parameter "add_ram_output_register" = "OFF"
     Info (12134): Parameter "intended_device_family" = "MAX 10"
     Info (12134): Parameter "lpm_numwords" = "1024"
@@ -1763,85 +1764,84 @@ Info (12133): Instantiated megafunction "vga_fifo:vga_fifo_inst|scfifo:scfifo_co
     Info (12134): Parameter "underflow_checking" = "ON"
     Info (12134): Parameter "use_eab" = "ON"
 Info (12021): Found 1 design units, including 1 entities, in source file db/scfifo_tc21.tdf
-    Info (12023): Found entity 1: scfifo_tc21 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/scfifo_tc21.tdf Line: 24
+    Info (12023): Found entity 1: scfifo_tc21 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/scfifo_tc21.tdf Line: 24
 Info (12128): Elaborating entity "scfifo_tc21" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/scfifo.tdf Line: 299
 Info (12021): Found 1 design units, including 1 entities, in source file db/a_dpfifo_4j21.tdf
-    Info (12023): Found entity 1: a_dpfifo_4j21 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/a_dpfifo_4j21.tdf Line: 32
-Info (12128): Elaborating entity "a_dpfifo_4j21" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/scfifo_tc21.tdf Line: 36
+    Info (12023): Found entity 1: a_dpfifo_4j21 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/a_dpfifo_4j21.tdf Line: 32
+Info (12128): Elaborating entity "a_dpfifo_4j21" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/scfifo_tc21.tdf Line: 36
 Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_ddb1.tdf
-    Info (12023): Found entity 1: altsyncram_ddb1 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/altsyncram_ddb1.tdf Line: 27
-Info (12128): Elaborating entity "altsyncram_ddb1" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|altsyncram_ddb1:FIFOram" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/a_dpfifo_4j21.tdf Line: 45
+    Info (12023): Found entity 1: altsyncram_ddb1 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/altsyncram_ddb1.tdf Line: 27
+Info (12128): Elaborating entity "altsyncram_ddb1" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|altsyncram_ddb1:FIFOram" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/a_dpfifo_4j21.tdf Line: 45
 Info (12021): Found 1 design units, including 1 entities, in source file db/cmpr_k88.tdf
-    Info (12023): Found entity 1: cmpr_k88 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/cmpr_k88.tdf Line: 22
-Info (12128): Elaborating entity "cmpr_k88" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|cmpr_k88:almost_full_comparer" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/a_dpfifo_4j21.tdf Line: 54
-Info (12128): Elaborating entity "cmpr_k88" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|cmpr_k88:three_comparison" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/a_dpfifo_4j21.tdf Line: 55
+    Info (12023): Found entity 1: cmpr_k88 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/cmpr_k88.tdf Line: 22
+Info (12128): Elaborating entity "cmpr_k88" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|cmpr_k88:almost_full_comparer" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/a_dpfifo_4j21.tdf Line: 54
+Info (12128): Elaborating entity "cmpr_k88" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|cmpr_k88:three_comparison" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/a_dpfifo_4j21.tdf Line: 55
 Info (12021): Found 1 design units, including 1 entities, in source file db/cntr_oka.tdf
-    Info (12023): Found entity 1: cntr_oka File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/cntr_oka.tdf Line: 25
-Info (12128): Elaborating entity "cntr_oka" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|cntr_oka:rd_ptr_msb" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/a_dpfifo_4j21.tdf Line: 56
+    Info (12023): Found entity 1: cntr_oka File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/cntr_oka.tdf Line: 25
+Info (12128): Elaborating entity "cntr_oka" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|cntr_oka:rd_ptr_msb" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/a_dpfifo_4j21.tdf Line: 56
 Info (12021): Found 1 design units, including 1 entities, in source file db/cntr_cm6.tdf
-    Info (12023): Found entity 1: cntr_cm6 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/cntr_cm6.tdf Line: 25
-Info (12128): Elaborating entity "cntr_cm6" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|cntr_cm6:usedw_counter" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/a_dpfifo_4j21.tdf Line: 57
+    Info (12023): Found entity 1: cntr_cm6 File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/cntr_cm6.tdf Line: 25
+Info (12128): Elaborating entity "cntr_cm6" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|cntr_cm6:usedw_counter" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/a_dpfifo_4j21.tdf Line: 57
 Info (12021): Found 1 design units, including 1 entities, in source file db/cntr_0ma.tdf
-    Info (12023): Found entity 1: cntr_0ma File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/cntr_0ma.tdf Line: 25
-Info (12128): Elaborating entity "cntr_0ma" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|cntr_0ma:wr_ptr" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/a_dpfifo_4j21.tdf Line: 58
-Info (12128): Elaborating entity "vga_test" for hierarchy "vga_test:vga_inst" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 200
-Warning (10230): Verilog HDL assignment warning at vga_test.v(72): truncated value with size 32 to match size of target (10) File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/vga_test.v Line: 72
-Warning (10230): Verilog HDL assignment warning at vga_test.v(75): truncated value with size 32 to match size of target (10) File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/vga_test.v Line: 75
+    Info (12023): Found entity 1: cntr_0ma File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/cntr_0ma.tdf Line: 25
+Info (12128): Elaborating entity "cntr_0ma" for hierarchy "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|cntr_0ma:wr_ptr" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/a_dpfifo_4j21.tdf Line: 58
+Info (12128): Elaborating entity "vga_test" for hierarchy "vga_test:vga_inst" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 204
+Warning (10230): Verilog HDL assignment warning at vga_test.v(72): truncated value with size 32 to match size of target (10) File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/vga_test.v Line: 72
+Warning (10230): Verilog HDL assignment warning at vga_test.v(75): truncated value with size 32 to match size of target (10) File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/vga_test.v Line: 75
 Warning (14284): Synthesized away the following node(s):
     Warning (14285): Synthesized away the following RAM node(s):
-        Warning (14320): Synthesized away node "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|altsyncram_ddb1:FIFOram|q_b[0]" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/altsyncram_ddb1.tdf Line: 37
-        Warning (14320): Synthesized away node "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|altsyncram_ddb1:FIFOram|q_b[5]" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/altsyncram_ddb1.tdf Line: 187
-        Warning (14320): Synthesized away node "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|altsyncram_ddb1:FIFOram|q_b[6]" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/altsyncram_ddb1.tdf Line: 217
-        Warning (14320): Synthesized away node "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|altsyncram_ddb1:FIFOram|q_b[11]" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/db/altsyncram_ddb1.tdf Line: 367
+        Warning (14320): Synthesized away node "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|altsyncram_ddb1:FIFOram|q_b[0]" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/altsyncram_ddb1.tdf Line: 37
+        Warning (14320): Synthesized away node "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|altsyncram_ddb1:FIFOram|q_b[5]" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/altsyncram_ddb1.tdf Line: 187
+        Warning (14320): Synthesized away node "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|altsyncram_ddb1:FIFOram|q_b[6]" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/altsyncram_ddb1.tdf Line: 217
+        Warning (14320): Synthesized away node "vga_fifo:vga_fifo_inst|scfifo:scfifo_component|scfifo_tc21:auto_generated|a_dpfifo_4j21:dpfifo|altsyncram_ddb1:FIFOram|q_b[11]" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/db/altsyncram_ddb1.tdf Line: 367
 Warning (12241): 3 hierarchies have connectivity warnings - see the Connectivity Checks report folder
 Warning (13034): The following nodes have both tri-state and non-tri-state drivers
-    Warning (13035): Inserted always-enabled tri-state buffer between "ARDUINO_IO[10]" and its non-tri-state driver. File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
+    Warning (13035): Inserted always-enabled tri-state buffer between "ARDUINO_IO[10]" and its non-tri-state driver. File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
 Warning (13039): The following bidirectional pins have no drivers
-    Warning (13040): bidirectional pin "ARDUINO_IO[0]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
-    Warning (13040): bidirectional pin "ARDUINO_IO[1]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
-    Warning (13040): bidirectional pin "ARDUINO_IO[2]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
-    Warning (13040): bidirectional pin "ARDUINO_IO[3]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
-    Warning (13040): bidirectional pin "ARDUINO_IO[4]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
-    Warning (13040): bidirectional pin "ARDUINO_IO[5]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
-    Warning (13040): bidirectional pin "ARDUINO_IO[6]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
-    Warning (13040): bidirectional pin "ARDUINO_IO[7]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
-    Warning (13040): bidirectional pin "ARDUINO_IO[11]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
-    Warning (13040): bidirectional pin "ARDUINO_IO[12]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
-    Warning (13040): bidirectional pin "ARDUINO_IO[13]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
-    Warning (13040): bidirectional pin "ARDUINO_IO[14]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
-    Warning (13040): bidirectional pin "ARDUINO_IO[8]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
-    Warning (13040): bidirectional pin "ARDUINO_IO[9]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
-    Warning (13040): bidirectional pin "ARDUINO_IO[15]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
-Info (13000): Registers with preset signals will power-up high File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/vga_test.v Line: 15
+    Warning (13040): bidirectional pin "ARDUINO_IO[0]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
+    Warning (13040): bidirectional pin "ARDUINO_IO[1]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
+    Warning (13040): bidirectional pin "ARDUINO_IO[2]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
+    Warning (13040): bidirectional pin "ARDUINO_IO[3]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
+    Warning (13040): bidirectional pin "ARDUINO_IO[4]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
+    Warning (13040): bidirectional pin "ARDUINO_IO[5]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
+    Warning (13040): bidirectional pin "ARDUINO_IO[6]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
+    Warning (13040): bidirectional pin "ARDUINO_IO[7]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
+    Warning (13040): bidirectional pin "ARDUINO_IO[11]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
+    Warning (13040): bidirectional pin "ARDUINO_IO[12]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
+    Warning (13040): bidirectional pin "ARDUINO_IO[13]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
+    Warning (13040): bidirectional pin "ARDUINO_IO[14]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
+    Warning (13040): bidirectional pin "ARDUINO_IO[8]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
+    Warning (13040): bidirectional pin "ARDUINO_IO[9]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
+    Warning (13040): bidirectional pin "ARDUINO_IO[15]" has no driver File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
+Info (13000): Registers with preset signals will power-up high File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/vga_test.v Line: 15
 Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
 Warning (13009): TRI or OPNDRN buffers permanently enabled
-    Warning (13010): Node "ARDUINO_IO[10]~synth" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 4
+    Warning (13010): Node "ARDUINO_IO[10]~synth" File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 4
 Warning (13024): Output pins are stuck at VCC or GND
-    Warning (13410): Pin "LEDR[3]" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 5
-    Warning (13410): Pin "LEDR[4]" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 5
-    Warning (13410): Pin "LEDR[5]" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 5
-    Warning (13410): Pin "LEDR[6]" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 5
-    Warning (13410): Pin "LEDR[7]" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 5
-    Warning (13410): Pin "LEDR[8]" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 5
-    Warning (13410): Pin "LEDR[9]" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 5
-    Warning (13410): Pin "DRAM_CKE" is stuck at VCC File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 18
-    Warning (13410): Pin "DRAM_LDQM" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 22
-    Warning (13410): Pin "DRAM_UDQM" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 24
+    Warning (13410): Pin "LEDR[4]" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 5
+    Warning (13410): Pin "LEDR[5]" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 5
+    Warning (13410): Pin "LEDR[6]" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 5
+    Warning (13410): Pin "LEDR[7]" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 5
+    Warning (13410): Pin "LEDR[8]" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 5
+    Warning (13410): Pin "LEDR[9]" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 5
+    Warning (13410): Pin "DRAM_CKE" is stuck at VCC File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 18
+    Warning (13410): Pin "DRAM_LDQM" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 22
+    Warning (13410): Pin "DRAM_UDQM" is stuck at GND File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 24
 Info (286030): Timing-Driven Synthesis is running
-Warning (14632): Output pin "LEDR[1]" driven by bidirectional pin "ARDUINO_IO[14]" cannot be tri-stated File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/main.v Line: 5
+Warning (14632): Output pin "LEDR[1]" driven by bidirectional pin "ARDUINO_IO[14]" cannot be tri-stated File: C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/main.v Line: 5
 Info (17049): 24 registers lost all their fanouts during netlist optimizations.
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 1 node(s), including 0 DDIO, 1 PLL, 0 transceiver and 0 LCELL
-Info (21057): Implemented 1076 device resources after synthesis - the final resource count might be different
+Info (21057): Implemented 1137 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 2 input pins
     Info (21059): Implemented 47 output pins
     Info (21060): Implemented 32 bidirectional pins
-    Info (21061): Implemented 966 logic cells
+    Info (21061): Implemented 1027 logic cells
     Info (21064): Implemented 28 RAM segments
     Info (21065): Implemented 1 PLLs
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 47 warnings
-    Info: Peak virtual memory: 4856 megabytes
-    Info: Processing ended: Wed May 13 03:27:49 2026
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 44 warnings
+    Info: Peak virtual memory: 4857 megabytes
+    Info: Processing ended: Wed May 13 14:40:22 2026
     Info: Elapsed time: 00:00:10
     Info: Total CPU time (on all processors): 00:00:17
 

@@ -3,96 +3,96 @@ Timing Analyzer Summary
 ------------------------------------------------------------
 
 Type  : Slow 1200mV 85C Model Setup 'ARDUINO_IO[11]'
-Slack : -2.891
-TNS   : -108.280
+Slack : -2.775
+TNS   : -137.345
 
 Type  : Slow 1200mV 85C Model Setup 'MAX10_CLK1_50'
-Slack : 8.995
-TNS   : 0.000
-
-Type  : Slow 1200mV 85C Model Hold 'MAX10_CLK1_50'
-Slack : 0.259
+Slack : 10.180
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Hold 'ARDUINO_IO[11]'
-Slack : 0.378
+Slack : 0.217
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'MAX10_CLK1_50'
+Slack : 0.250
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Recovery 'MAX10_CLK1_50'
-Slack : 14.568
+Slack : 16.143
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Removal 'MAX10_CLK1_50'
-Slack : 1.494
+Slack : 1.482
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Minimum Pulse Width 'ARDUINO_IO[11]'
 Slack : -3.210
-TNS   : -136.997
+TNS   : -163.654
 
 Type  : Slow 1200mV 85C Model Minimum Pulse Width 'MAX10_CLK1_50'
-Slack : 9.502
+Slack : 9.501
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Setup 'ARDUINO_IO[11]'
-Slack : -2.555
-TNS   : -92.840
+Slack : -2.518
+TNS   : -119.503
 
 Type  : Slow 1200mV 0C Model Setup 'MAX10_CLK1_50'
-Slack : 9.674
-TNS   : 0.000
-
-Type  : Slow 1200mV 0C Model Hold 'MAX10_CLK1_50'
-Slack : 0.259
+Slack : 10.839
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Hold 'ARDUINO_IO[11]'
-Slack : 0.339
+Slack : 0.177
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'MAX10_CLK1_50'
+Slack : 0.251
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Recovery 'MAX10_CLK1_50'
-Slack : 14.972
+Slack : 16.443
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Removal 'MAX10_CLK1_50'
-Slack : 1.356
+Slack : 1.341
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Minimum Pulse Width 'ARDUINO_IO[11]'
 Slack : -3.210
-TNS   : -136.463
+TNS   : -163.120
 
 Type  : Slow 1200mV 0C Model Minimum Pulse Width 'MAX10_CLK1_50'
-Slack : 9.521
+Slack : 9.520
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Setup 'ARDUINO_IO[11]'
-Slack : -0.700
-TNS   : -14.773
+Slack : -0.635
+TNS   : -15.756
 
 Type  : Fast 1200mV 0C Model Setup 'MAX10_CLK1_50'
-Slack : 15.080
-TNS   : 0.000
-
-Type  : Fast 1200mV 0C Model Hold 'MAX10_CLK1_50'
-Slack : 0.102
+Slack : 15.641
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Hold 'ARDUINO_IO[11]'
-Slack : 0.163
+Slack : 0.058
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'MAX10_CLK1_50'
+Slack : 0.093
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Recovery 'MAX10_CLK1_50'
-Slack : 17.428
+Slack : 18.254
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Removal 'MAX10_CLK1_50'
-Slack : 0.641
+Slack : 0.649
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Minimum Pulse Width 'ARDUINO_IO[11]'
 Slack : -7.000
-TNS   : -122.077
+TNS   : -146.320
 
 Type  : Fast 1200mV 0C Model Minimum Pulse Width 'MAX10_CLK1_50'
 Slack : 9.266

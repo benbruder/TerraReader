@@ -1,5 +1,5 @@
 Timing Analyzer report for FinalProj
-Wed May 13 03:28:06 2026
+Wed May 13 14:40:39 2026
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 
 
@@ -94,15 +94,15 @@ refer to the applicable agreement for further details.
 ; Number detected on machine ; 12          ;
 ; Maximum allowed            ; 12          ;
 ;                            ;             ;
-; Average used               ; 1.65        ;
+; Average used               ; 1.64        ;
 ; Maximum used               ; 12          ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
 ;     Processor 2            ;   6.0%      ;
-;     Processor 3            ;   6.0%      ;
-;     Processor 4            ;   6.0%      ;
-;     Processors 5-12        ;   5.9%      ;
+;     Processor 3            ;   5.9%      ;
+;     Processor 4            ;   5.9%      ;
+;     Processors 5-12        ;   5.8%      ;
 +----------------------------+-------------+
 
 
@@ -111,7 +111,7 @@ refer to the applicable agreement for further details.
 +---------------------------------------------------------------+--------+--------------------------+
 ; SDC File Path                                                 ; Status ; Read at                  ;
 +---------------------------------------------------------------+--------+--------------------------+
-; sdram_system/synthesis/submodules/altera_reset_controller.sdc ; OK     ; Wed May 13 03:28:04 2026 ;
+; sdram_system/synthesis/submodules/altera_reset_controller.sdc ; OK     ; Wed May 13 14:40:37 2026 ;
 +---------------------------------------------------------------+--------+--------------------------+
 
 
@@ -127,14 +127,14 @@ refer to the applicable agreement for further details.
 +------------------------------------------------------+-----------+--------+------------+--------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+---------------+--------------------------------------------------------+----------------------------------------------------------+
 
 
-+--------------------------------------------------------------------------------------------------------------+
-; Slow 1200mV 85C Model Fmax Summary                                                                           ;
-+-----------+-----------------+----------------+---------------------------------------------------------------+
-; Fmax      ; Restricted Fmax ; Clock Name     ; Note                                                          ;
-+-----------+-----------------+----------------+---------------------------------------------------------------+
-; 90.87 MHz ; 90.87 MHz       ; MAX10_CLK1_50  ;                                                               ;
-; 257.0 MHz ; 237.53 MHz      ; ARDUINO_IO[11] ; limit due to minimum period restriction (max I/O toggle rate) ;
-+-----------+-----------------+----------------+---------------------------------------------------------------+
++---------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Fmax Summary                                                                            ;
++------------+-----------------+----------------+---------------------------------------------------------------+
+; Fmax       ; Restricted Fmax ; Clock Name     ; Note                                                          ;
++------------+-----------------+----------------+---------------------------------------------------------------+
+; 101.83 MHz ; 101.83 MHz      ; MAX10_CLK1_50  ;                                                               ;
+; 264.9 MHz  ; 237.53 MHz      ; ARDUINO_IO[11] ; limit due to minimum period restriction (max I/O toggle rate) ;
++------------+-----------------+----------------+---------------------------------------------------------------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
 
@@ -143,8 +143,8 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +----------------+--------+---------------+
 ; Clock          ; Slack  ; End Point TNS ;
 +----------------+--------+---------------+
-; ARDUINO_IO[11] ; -2.891 ; -108.280      ;
-; MAX10_CLK1_50  ; 8.995  ; 0.000         ;
+; ARDUINO_IO[11] ; -2.775 ; -137.345      ;
+; MAX10_CLK1_50  ; 10.180 ; 0.000         ;
 +----------------+--------+---------------+
 
 
@@ -153,8 +153,8 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +----------------+-------+---------------+
 ; Clock          ; Slack ; End Point TNS ;
 +----------------+-------+---------------+
-; MAX10_CLK1_50  ; 0.259 ; 0.000         ;
-; ARDUINO_IO[11] ; 0.378 ; 0.000         ;
+; ARDUINO_IO[11] ; 0.217 ; 0.000         ;
+; MAX10_CLK1_50  ; 0.250 ; 0.000         ;
 +----------------+-------+---------------+
 
 
@@ -163,7 +163,7 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +---------------+--------+---------------+
 ; Clock         ; Slack  ; End Point TNS ;
 +---------------+--------+---------------+
-; MAX10_CLK1_50 ; 14.568 ; 0.000         ;
+; MAX10_CLK1_50 ; 16.143 ; 0.000         ;
 +---------------+--------+---------------+
 
 
@@ -172,7 +172,7 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +---------------+-------+---------------+
 ; Clock         ; Slack ; End Point TNS ;
 +---------------+-------+---------------+
-; MAX10_CLK1_50 ; 1.494 ; 0.000         ;
+; MAX10_CLK1_50 ; 1.482 ; 0.000         ;
 +---------------+-------+---------------+
 
 
@@ -181,8 +181,8 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +----------------+--------+-------------------------+
 ; Clock          ; Slack  ; End Point TNS           ;
 +----------------+--------+-------------------------+
-; ARDUINO_IO[11] ; -3.210 ; -136.997                ;
-; MAX10_CLK1_50  ; 9.502  ; 0.000                   ;
+; ARDUINO_IO[11] ; -3.210 ; -163.654                ;
+; MAX10_CLK1_50  ; 9.501  ; 0.000                   ;
 +----------------+--------+-------------------------+
 
 
@@ -198,8 +198,8 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +------------+-----------------+----------------+---------------------------------------------------------------+
 ; Fmax       ; Restricted Fmax ; Clock Name     ; Note                                                          ;
 +------------+-----------------+----------------+---------------------------------------------------------------+
-; 96.84 MHz  ; 96.84 MHz       ; MAX10_CLK1_50  ;                                                               ;
-; 281.29 MHz ; 237.53 MHz      ; ARDUINO_IO[11] ; limit due to minimum period restriction (max I/O toggle rate) ;
+; 109.16 MHz ; 109.16 MHz      ; MAX10_CLK1_50  ;                                                               ;
+; 284.25 MHz ; 237.53 MHz      ; ARDUINO_IO[11] ; limit due to minimum period restriction (max I/O toggle rate) ;
 +------------+-----------------+----------------+---------------------------------------------------------------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
@@ -209,8 +209,8 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +----------------+--------+---------------+
 ; Clock          ; Slack  ; End Point TNS ;
 +----------------+--------+---------------+
-; ARDUINO_IO[11] ; -2.555 ; -92.840       ;
-; MAX10_CLK1_50  ; 9.674  ; 0.000         ;
+; ARDUINO_IO[11] ; -2.518 ; -119.503      ;
+; MAX10_CLK1_50  ; 10.839 ; 0.000         ;
 +----------------+--------+---------------+
 
 
@@ -219,8 +219,8 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +----------------+-------+---------------+
 ; Clock          ; Slack ; End Point TNS ;
 +----------------+-------+---------------+
-; MAX10_CLK1_50  ; 0.259 ; 0.000         ;
-; ARDUINO_IO[11] ; 0.339 ; 0.000         ;
+; ARDUINO_IO[11] ; 0.177 ; 0.000         ;
+; MAX10_CLK1_50  ; 0.251 ; 0.000         ;
 +----------------+-------+---------------+
 
 
@@ -229,7 +229,7 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +---------------+--------+---------------+
 ; Clock         ; Slack  ; End Point TNS ;
 +---------------+--------+---------------+
-; MAX10_CLK1_50 ; 14.972 ; 0.000         ;
+; MAX10_CLK1_50 ; 16.443 ; 0.000         ;
 +---------------+--------+---------------+
 
 
@@ -238,7 +238,7 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +---------------+-------+---------------+
 ; Clock         ; Slack ; End Point TNS ;
 +---------------+-------+---------------+
-; MAX10_CLK1_50 ; 1.356 ; 0.000         ;
+; MAX10_CLK1_50 ; 1.341 ; 0.000         ;
 +---------------+-------+---------------+
 
 
@@ -247,8 +247,8 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +----------------+--------+------------------------+
 ; Clock          ; Slack  ; End Point TNS          ;
 +----------------+--------+------------------------+
-; ARDUINO_IO[11] ; -3.210 ; -136.463               ;
-; MAX10_CLK1_50  ; 9.521  ; 0.000                  ;
+; ARDUINO_IO[11] ; -3.210 ; -163.120               ;
+; MAX10_CLK1_50  ; 9.520  ; 0.000                  ;
 +----------------+--------+------------------------+
 
 
@@ -264,8 +264,8 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +----------------+--------+---------------+
 ; Clock          ; Slack  ; End Point TNS ;
 +----------------+--------+---------------+
-; ARDUINO_IO[11] ; -0.700 ; -14.773       ;
-; MAX10_CLK1_50  ; 15.080 ; 0.000         ;
+; ARDUINO_IO[11] ; -0.635 ; -15.756       ;
+; MAX10_CLK1_50  ; 15.641 ; 0.000         ;
 +----------------+--------+---------------+
 
 
@@ -274,8 +274,8 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +----------------+-------+---------------+
 ; Clock          ; Slack ; End Point TNS ;
 +----------------+-------+---------------+
-; MAX10_CLK1_50  ; 0.102 ; 0.000         ;
-; ARDUINO_IO[11] ; 0.163 ; 0.000         ;
+; ARDUINO_IO[11] ; 0.058 ; 0.000         ;
+; MAX10_CLK1_50  ; 0.093 ; 0.000         ;
 +----------------+-------+---------------+
 
 
@@ -284,7 +284,7 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +---------------+--------+---------------+
 ; Clock         ; Slack  ; End Point TNS ;
 +---------------+--------+---------------+
-; MAX10_CLK1_50 ; 17.428 ; 0.000         ;
+; MAX10_CLK1_50 ; 18.254 ; 0.000         ;
 +---------------+--------+---------------+
 
 
@@ -293,7 +293,7 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +---------------+-------+---------------+
 ; Clock         ; Slack ; End Point TNS ;
 +---------------+-------+---------------+
-; MAX10_CLK1_50 ; 0.641 ; 0.000         ;
+; MAX10_CLK1_50 ; 0.649 ; 0.000         ;
 +---------------+-------+---------------+
 
 
@@ -302,7 +302,7 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +----------------+--------+------------------------+
 ; Clock          ; Slack  ; End Point TNS          ;
 +----------------+--------+------------------------+
-; ARDUINO_IO[11] ; -7.000 ; -122.077               ;
+; ARDUINO_IO[11] ; -7.000 ; -146.320               ;
 ; MAX10_CLK1_50  ; 9.266  ; 0.000                  ;
 +----------------+--------+------------------------+
 
@@ -319,11 +319,11 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +------------------+----------+-------+----------+---------+---------------------+
 ; Clock            ; Setup    ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
 +------------------+----------+-------+----------+---------+---------------------+
-; Worst-case Slack ; -2.891   ; 0.102 ; 14.568   ; 0.641   ; -7.000              ;
-;  ARDUINO_IO[11]  ; -2.891   ; 0.163 ; N/A      ; N/A     ; -7.000              ;
-;  MAX10_CLK1_50   ; 8.995    ; 0.102 ; 14.568   ; 0.641   ; 9.266               ;
-; Design-wide TNS  ; -108.28  ; 0.0   ; 0.0      ; 0.0     ; -136.997            ;
-;  ARDUINO_IO[11]  ; -108.280 ; 0.000 ; N/A      ; N/A     ; -136.997            ;
+; Worst-case Slack ; -2.775   ; 0.058 ; 16.143   ; 0.649   ; -7.000              ;
+;  ARDUINO_IO[11]  ; -2.775   ; 0.058 ; N/A      ; N/A     ; -7.000              ;
+;  MAX10_CLK1_50   ; 10.180   ; 0.093 ; 16.143   ; 0.649   ; 9.266               ;
+; Design-wide TNS  ; -137.345 ; 0.0   ; 0.0      ; 0.0     ; -163.654            ;
+;  ARDUINO_IO[11]  ; -137.345 ; 0.000 ; N/A      ; N/A     ; -163.654            ;
 ;  MAX10_CLK1_50   ; 0.000    ; 0.000 ; 0.000    ; 0.000   ; 0.000               ;
 +------------------+----------+-------+----------+---------+---------------------+
 
@@ -734,10 +734,10 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +----------------+----------------+----------+----------+----------+----------+
 ; From Clock     ; To Clock       ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
 +----------------+----------------+----------+----------+----------+----------+
-; ARDUINO_IO[11] ; ARDUINO_IO[11] ; 977      ; 0        ; 0        ; 0        ;
+; ARDUINO_IO[11] ; ARDUINO_IO[11] ; 1284     ; 0        ; 0        ; 0        ;
 ; MAX10_CLK1_50  ; ARDUINO_IO[11] ; 11       ; 0        ; 0        ; 0        ;
 ; ARDUINO_IO[11] ; MAX10_CLK1_50  ; 11       ; 0        ; 0        ; 0        ;
-; MAX10_CLK1_50  ; MAX10_CLK1_50  ; 20667    ; 0        ; 0        ; 0        ;
+; MAX10_CLK1_50  ; MAX10_CLK1_50  ; 21185    ; 0        ; 0        ; 0        ;
 +----------------+----------------+----------+----------+----------+----------+
 Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
 
@@ -747,10 +747,10 @@ Entries labeled "false path" only account for clock-to-clock false paths and not
 +----------------+----------------+----------+----------+----------+----------+
 ; From Clock     ; To Clock       ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
 +----------------+----------------+----------+----------+----------+----------+
-; ARDUINO_IO[11] ; ARDUINO_IO[11] ; 977      ; 0        ; 0        ; 0        ;
+; ARDUINO_IO[11] ; ARDUINO_IO[11] ; 1284     ; 0        ; 0        ; 0        ;
 ; MAX10_CLK1_50  ; ARDUINO_IO[11] ; 11       ; 0        ; 0        ; 0        ;
 ; ARDUINO_IO[11] ; MAX10_CLK1_50  ; 11       ; 0        ; 0        ; 0        ;
-; MAX10_CLK1_50  ; MAX10_CLK1_50  ; 20667    ; 0        ; 0        ; 0        ;
+; MAX10_CLK1_50  ; MAX10_CLK1_50  ; 21185    ; 0        ; 0        ; 0        ;
 +----------------+----------------+----------+----------+----------+----------+
 Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
 
@@ -795,9 +795,9 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 ; Illegal Clocks                  ; 0     ; 0    ;
 ; Unconstrained Clocks            ; 0     ; 0    ;
 ; Unconstrained Input Ports       ; 24    ; 24   ;
-; Unconstrained Input Port Paths  ; 329   ; 329  ;
-; Unconstrained Output Ports      ; 54    ; 54   ;
-; Unconstrained Output Port Paths ; 70    ; 70   ;
+; Unconstrained Input Port Paths  ; 356   ; 356  ;
+; Unconstrained Output Ports      ; 55    ; 55   ;
+; Unconstrained Output Port Paths ; 71    ; 71   ;
 +---------------------------------+-------+------+
 
 
@@ -890,6 +890,7 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 ; LEDR[0]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
 ; LEDR[1]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
 ; LEDR[2]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[3]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
 ; VGA_B[0]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
 ; VGA_B[1]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
 ; VGA_B[2]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
@@ -984,6 +985,7 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 ; LEDR[0]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
 ; LEDR[1]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
 ; LEDR[2]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[3]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
 ; VGA_B[0]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
 ; VGA_B[1]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
 ; VGA_B[2]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
@@ -1007,7 +1009,7 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 Info: *******************************************************************
 Info: Running Quartus Prime Timing Analyzer
     Info: Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
-    Info: Processing started: Wed May 13 03:28:03 2026
+    Info: Processing started: Wed May 13 14:40:36 2026
 Info: Command: quartus_sta FinalProj -c FinalProj
 Info: qsta_default_script.tcl version: #1
 Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
@@ -1032,29 +1034,29 @@ Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
 Info: Analyzing Slow 1200mV 85C Model
 Info: Can't run Report Timing Closure Recommendations. The current device family is not supported.
 Critical Warning (332148): Timing requirements not met
-Info (332146): Worst-case setup slack is -2.891
+Info (332146): Worst-case setup slack is -2.775
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -2.891            -108.280 ARDUINO_IO[11] 
-    Info (332119):     8.995               0.000 MAX10_CLK1_50 
-Info (332146): Worst-case hold slack is 0.259
+    Info (332119):    -2.775            -137.345 ARDUINO_IO[11] 
+    Info (332119):    10.180               0.000 MAX10_CLK1_50 
+Info (332146): Worst-case hold slack is 0.217
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.259               0.000 MAX10_CLK1_50 
-    Info (332119):     0.378               0.000 ARDUINO_IO[11] 
-Info (332146): Worst-case recovery slack is 14.568
+    Info (332119):     0.217               0.000 ARDUINO_IO[11] 
+    Info (332119):     0.250               0.000 MAX10_CLK1_50 
+Info (332146): Worst-case recovery slack is 16.143
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    14.568               0.000 MAX10_CLK1_50 
-Info (332146): Worst-case removal slack is 1.494
+    Info (332119):    16.143               0.000 MAX10_CLK1_50 
+Info (332146): Worst-case removal slack is 1.482
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     1.494               0.000 MAX10_CLK1_50 
+    Info (332119):     1.482               0.000 MAX10_CLK1_50 
 Info (332146): Worst-case minimum pulse width slack is -3.210
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -3.210            -136.997 ARDUINO_IO[11] 
-    Info (332119):     9.502               0.000 MAX10_CLK1_50 
+    Info (332119):    -3.210            -163.654 ARDUINO_IO[11] 
+    Info (332119):     9.501               0.000 MAX10_CLK1_50 
 Info (332114): Report Metastability: Found 35 synchronizer chains.
     Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
 Info: Analyzing Slow 1200mV 0C Model
@@ -1062,64 +1064,64 @@ Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Critical Warning (332148): Timing requirements not met
-Info (332146): Worst-case setup slack is -2.555
+Info (332146): Worst-case setup slack is -2.518
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -2.555             -92.840 ARDUINO_IO[11] 
-    Info (332119):     9.674               0.000 MAX10_CLK1_50 
-Info (332146): Worst-case hold slack is 0.259
+    Info (332119):    -2.518            -119.503 ARDUINO_IO[11] 
+    Info (332119):    10.839               0.000 MAX10_CLK1_50 
+Info (332146): Worst-case hold slack is 0.177
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.259               0.000 MAX10_CLK1_50 
-    Info (332119):     0.339               0.000 ARDUINO_IO[11] 
-Info (332146): Worst-case recovery slack is 14.972
+    Info (332119):     0.177               0.000 ARDUINO_IO[11] 
+    Info (332119):     0.251               0.000 MAX10_CLK1_50 
+Info (332146): Worst-case recovery slack is 16.443
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    14.972               0.000 MAX10_CLK1_50 
-Info (332146): Worst-case removal slack is 1.356
+    Info (332119):    16.443               0.000 MAX10_CLK1_50 
+Info (332146): Worst-case removal slack is 1.341
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     1.356               0.000 MAX10_CLK1_50 
+    Info (332119):     1.341               0.000 MAX10_CLK1_50 
 Info (332146): Worst-case minimum pulse width slack is -3.210
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -3.210            -136.463 ARDUINO_IO[11] 
-    Info (332119):     9.521               0.000 MAX10_CLK1_50 
+    Info (332119):    -3.210            -163.120 ARDUINO_IO[11] 
+    Info (332119):     9.520               0.000 MAX10_CLK1_50 
 Info (332114): Report Metastability: Found 35 synchronizer chains.
     Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
 Info: Analyzing Fast 1200mV 0C Model
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Critical Warning (332148): Timing requirements not met
-Info (332146): Worst-case setup slack is -0.700
+Info (332146): Worst-case setup slack is -0.635
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -0.700             -14.773 ARDUINO_IO[11] 
-    Info (332119):    15.080               0.000 MAX10_CLK1_50 
-Info (332146): Worst-case hold slack is 0.102
+    Info (332119):    -0.635             -15.756 ARDUINO_IO[11] 
+    Info (332119):    15.641               0.000 MAX10_CLK1_50 
+Info (332146): Worst-case hold slack is 0.058
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.102               0.000 MAX10_CLK1_50 
-    Info (332119):     0.163               0.000 ARDUINO_IO[11] 
-Info (332146): Worst-case recovery slack is 17.428
+    Info (332119):     0.058               0.000 ARDUINO_IO[11] 
+    Info (332119):     0.093               0.000 MAX10_CLK1_50 
+Info (332146): Worst-case recovery slack is 18.254
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    17.428               0.000 MAX10_CLK1_50 
-Info (332146): Worst-case removal slack is 0.641
+    Info (332119):    18.254               0.000 MAX10_CLK1_50 
+Info (332146): Worst-case removal slack is 0.649
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.641               0.000 MAX10_CLK1_50 
+    Info (332119):     0.649               0.000 MAX10_CLK1_50 
 Info (332146): Worst-case minimum pulse width slack is -7.000
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -7.000            -122.077 ARDUINO_IO[11] 
+    Info (332119):    -7.000            -146.320 ARDUINO_IO[11] 
     Info (332119):     9.266               0.000 MAX10_CLK1_50 
 Info (332114): Report Metastability: Found 35 synchronizer chains.
     Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
 Info (332102): Design is not fully constrained for setup requirements
 Info (332102): Design is not fully constrained for hold requirements
 Info: Quartus Prime Timing Analyzer was successful. 0 errors, 3 warnings
-    Info: Peak virtual memory: 4945 megabytes
-    Info: Processing ended: Wed May 13 03:28:06 2026
+    Info: Peak virtual memory: 4954 megabytes
+    Info: Processing ended: Wed May 13 14:40:39 2026
     Info: Elapsed time: 00:00:03
     Info: Total CPU time (on all processors): 00:00:04
 

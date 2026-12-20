@@ -14,6 +14,7 @@ module sdram_master (
     output reg         avl_read,
     output reg         avl_write,
     output wire [15:0] avl_writedata,
+	 output reg        bus_frozen, // NEW: Export the deadlock flag
 
     // Camera Write FIFO Interface
     input  wire [9:0]  wr_fifo_usedw,  
@@ -194,6 +195,30 @@ module sdram_master (
             
             if (vga_vsync == 1'b0 && prev_vga_vsync == 1'b1) begin
                 read_address  <= 26'd0;
+            end
+        end
+    end
+	 
+	 // ==============================================================
+    // DEADLOCK DETECTOR
+    // ==============================================================
+    reg [19:0] deadlock_timer = 20'd0;
+
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
+            deadlock_timer <= 20'd0;
+            bus_frozen     <= 1'b0;
+        end else begin
+            // If the FSM is actively requesting the bus, but Qsys says WAIT...
+            if ((avl_read || avl_write) && avl_waitrequest == 1'b1) begin
+                deadlock_timer <= deadlock_timer + 20'd1;
+                
+                // If it waits for 1 million cycles (20ms), it's dead.
+                if (deadlock_timer > 20'd1_000_000) begin
+                    bus_frozen <= 1'b1;
+                end
+            end else begin
+                deadlock_timer <= 20'd0; // Reset timer if bus is moving
             end
         end
     end
