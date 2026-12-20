@@ -1,0 +1,9 @@
+*/.pio/
+*/.vscode/
+*/db/
+*/incremental_db/
+*/greybox_tmp/
+*/hc_output/
+*/pll_sim/
+
+.old/
