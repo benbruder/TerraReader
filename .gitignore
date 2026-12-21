@@ -3,9 +3,11 @@
 .vscode/
 */db/
 */incremental_db/
+*/output_files/
 */greybox_tmp/
 */hc_output/
 */pll_sim/
+*/.qsys_edit/
 
 .old/
 
