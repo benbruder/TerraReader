@@ -1,5 +1,6 @@
 */.pio/
 */.vscode/
+.vscode/
 */db/
 */incremental_db/
 */greybox_tmp/
@@ -7,3 +8,32 @@
 */pll_sim/
 
 .old/
+
+# Generated Reports & Logs
+*.rpt
+*.summary
+*.smsg
+*.done
+*.pin
+*.jdi
+*.sld
+*.sopcinfo
+*.cmp
+*.html
+*.txt
+*.log
+
+# Compiled Programming Files (usually regenerated on build)
+*.sof
+*.pof
+*.rbf
+*.jam
+*.jbc
+*.ekp
+
+# Temporary & Backup Files
+*.bak
+*.orig
+*.qws
+*.qar
+*.qarlog
