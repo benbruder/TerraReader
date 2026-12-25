@@ -16,7 +16,7 @@ const RegisterData ov7670_config[] = {
   {0x12, 0x80}, // COM7: Reset all registers
   {0x12, 0x04}, // COM7: Set VGA resolution and RGB output
 
-  {0x11, 0x80}, // CLKRC: Full speed
+  {0x11, 0x01}, // CLKRC: Divide by 2 (12 MHz PCLK / 6M pixels/sec)
   {0x09, 0x00}, // COM2: Limit drive strength to reduce crosstalk
 
   {0x13, 0xE7}, // COM8: Enable AEC, AGC, AWB

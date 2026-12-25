@@ -18,22 +18,30 @@ module sdram_master (
 
     // Camera Write FIFO Interface
     input  wire [9:0]  wr_fifo_usedw,
-    input  wire        wr_fifo_empty, // NEW: connect to cam_fifo_empty in main.v
+    input  wire        wr_fifo_empty,
     input  wire [15:0] wr_fifo_q,
-    output reg         wr_fifo_rdreq,
+    output wire        wr_fifo_rdreq,
 
     // VGA Read FIFO Interface
     input  wire [9:0]  rd_fifo_usedw,
     output reg         rd_fifo_wrreq,
     output reg  [15:0] rd_fifo_data,
-    output reg         rd_fifo_sclr   // NEW: connect to vga_fifo sclr in main.v
+    output reg         rd_fifo_sclr
 );
 
-    reg [25:0] write_address = 26'd0;
-    reg [25:0] read_address  = 26'd0;
-    reg [9:0]  burst_count   = 10'd0;
-    reg [9:0]  pending_reads = 10'd0;
-    reg [15:0] boot_delay    = 16'd0;
+    localparam [19:0] FRAME_MAX_OFFSET = 20'd614398; // 640 * 480 * 2 - 2
+
+    // 20-bit intra-frame offsets + 2-bit triple-buffer bank indices (1 MB stride)
+    reg [19:0] write_offset    = 20'd0;
+    reg [19:0] read_offset     = 20'd0;
+    reg [1:0]  write_buf       = 2'd0;
+    reg [1:0]  ready_buf       = 2'd1;
+    reg [1:0]  read_buf        = 2'd2;
+    reg        new_frame_ready = 1'b0;
+
+    reg [9:0]  burst_count     = 10'd0;
+    reg [9:0]  pending_reads   = 10'd0;
+    reg [15:0] boot_delay      = 16'd0;
 
     // Debounced camera VSYNC & edge-latched frame sync flags
     reg [11:0] vsync_debounce       = 12'd0;
@@ -46,26 +54,39 @@ module sdram_master (
     localparam STATE_BOOT      = 3'd0;
     localparam STATE_IDLE      = 3'd1;
     localparam STATE_WRITE     = 3'd2;
-    localparam STATE_WRITE_ACK = 3'd3;
-    localparam STATE_READ      = 3'd4;
-    localparam STATE_READ_WAIT = 3'd5;
+    localparam STATE_READ      = 3'd3;
+    localparam STATE_READ_WAIT = 3'd4;
 
     reg [2:0] state = STATE_BOOT;
 
-    assign avl_address   = avl_write ? write_address : read_address;
+    // Buffer base addresses: Buf0 = 0x000000, Buf1 = 0x100000, Buf2 = 0x200000
+    wire [25:0] full_write_addr = {4'd0, write_buf, write_offset};
+    wire [25:0] full_read_addr  = {4'd0, read_buf,  read_offset};
+
+    assign avl_address   = avl_write ? full_write_addr : full_read_addr;
     assign avl_writedata = wr_fifo_q;
+
+    // Combinational Show-Ahead FIFO pop: back-to-back writes + VSYNC tail drain
+    wire cam_drain_rdreq = (state == STATE_IDLE) && !vga_sync_pending &&
+                           cam_sync_pending && clean_cam_vsync && !wr_fifo_empty;
+
+    assign wr_fifo_rdreq = ((state == STATE_WRITE) && avl_write && !avl_waitrequest) ||
+                           cam_drain_rdreq;
 
     always @(posedge clk or posedge reset) begin
         if (reset) begin
             state                <= STATE_BOOT;
             avl_read             <= 1'b0;
             avl_write            <= 1'b0;
-            wr_fifo_rdreq        <= 1'b0;
             rd_fifo_wrreq        <= 1'b0;
             rd_fifo_data         <= 16'd0;
             rd_fifo_sclr         <= 1'b0;
-            write_address        <= 26'd0;
-            read_address         <= 26'd0;
+            write_offset         <= 20'd0;
+            read_offset          <= 20'd0;
+            write_buf            <= 2'd0;
+            ready_buf            <= 2'd1;
+            read_buf             <= 2'd2;
+            new_frame_ready      <= 1'b0;
             burst_count          <= 10'd0;
             pending_reads        <= 10'd0;
             boot_delay           <= 16'd0;
@@ -77,7 +98,6 @@ module sdram_master (
             vga_sync_pending     <= 1'b0;
         end else begin
             // Single-cycle pulse defaults
-            wr_fifo_rdreq <= 1'b0;
             rd_fifo_wrreq <= 1'b0;
             rd_fifo_sclr  <= 1'b0;
 
@@ -94,7 +114,7 @@ module sdram_master (
                 default: pending_reads <= pending_reads;
             endcase
 
-            // Debounce camera VSYNC and latch edges (never mutate addresses mid-burst)
+            // Debounce camera VSYNC and latch edges
             if (cam_vsync == 1'b1) begin
                 if (vsync_debounce < 12'd2000) vsync_debounce <= vsync_debounce + 12'd1;
                 else clean_cam_vsync <= 1'b1;
@@ -123,22 +143,28 @@ module sdram_master (
                 end
 
                 STATE_IDLE: begin
-                    // Priority 1: Re-anchor VGA read pointer & flush VGA FIFO during blanking
+                    // Priority 1: Re-anchor VGA read pointer & swap in newest completed frame
                     if (vga_sync_pending) begin
-                        read_address     <= 26'd0;
+                        read_offset      <= 20'd0;
                         rd_fifo_sclr     <= 1'b1;
                         vga_sync_pending <= 1'b0;
+                        if (new_frame_ready) begin
+                            read_buf        <= ready_buf;
+                            ready_buf       <= read_buf;
+                            new_frame_ready <= 1'b0;
+                        end
                     end
-                    // Priority 2: Drain any stale tail pixels from camera FIFO during VSYNC
+                    // Priority 2: Drain camera FIFO tail during VSYNC, then publish completed frame
                     else if (cam_sync_pending) begin
-                        if (clean_cam_vsync && !wr_fifo_empty) begin
-                            wr_fifo_rdreq <= 1'b1;
-                        end else begin
-                            write_address    <= 26'd0;
+                        if (!(clean_cam_vsync && !wr_fifo_empty)) begin
+                            write_offset     <= 20'd0;
+                            write_buf        <= ready_buf;
+                            ready_buf        <= write_buf;
+                            new_frame_ready  <= 1'b1;
                             cam_sync_pending <= 1'b0;
                         end
                     end
-                    // Priority 3: Keep VGA FIFO fed (max 255 + 256 = 511 < 1024 depth)
+                    // Priority 3: Keep VGA FIFO fed
                     else if (rd_fifo_usedw < 10'd256) begin
                         burst_count <= 10'd256;
                         avl_read    <= 1'b1;
@@ -153,34 +179,23 @@ module sdram_master (
                 end
 
                 STATE_WRITE: begin
-                    // Strictly Avalon-compliant: hold avl_write, address, and data until !waitrequest
                     if (avl_waitrequest == 1'b0) begin
-                        avl_write     <= 1'b0;
-                        wr_fifo_rdreq <= 1'b1;
-
-                        if (write_address == 26'd614398) write_address <= 26'd0;
-                        else write_address <= write_address + 26'd2;
+                        if (write_offset == FRAME_MAX_OFFSET) write_offset <= 20'd0;
+                        else write_offset <= write_offset + 20'd2;
 
                         if (burst_count == 10'd1) begin
-                            state <= STATE_IDLE;
+                            avl_write <= 1'b0;
+                            state     <= STATE_IDLE;
                         end else begin
                             burst_count <= burst_count - 10'd1;
-                            state       <= STATE_WRITE_ACK;
                         end
                     end
                 end
 
-                STATE_WRITE_ACK: begin
-                    // 1-cycle settle so show-ahead camera_fifo presents the next word
-                    avl_write <= 1'b1;
-                    state     <= STATE_WRITE;
-                end
-
                 STATE_READ: begin
-                    // Strictly Avalon-compliant: hold avl_read and address until !waitrequest
                     if (avl_waitrequest == 1'b0) begin
-                        if (read_address == 26'd614398) read_address <= 26'd0;
-                        else read_address <= read_address + 26'd2;
+                        if (read_offset == FRAME_MAX_OFFSET) read_offset <= 20'd0;
+                        else read_offset <= read_offset + 20'd2;
 
                         if (burst_count == 10'd1) begin
                             avl_read <= 1'b0;
@@ -192,7 +207,6 @@ module sdram_master (
                 end
 
                 STATE_READ_WAIT: begin
-                    // Wait for all in-flight SDRAM reads to drain before returning to IDLE
                     if (pending_reads == 10'd0) begin
                         state <= STATE_IDLE;
                     end
@@ -203,7 +217,7 @@ module sdram_master (
         end
     end
 
-    // Diagnostic Deadlock Detector (passive only — never cancels Avalon transactions)
+    // Diagnostic Deadlock Detector
     reg [19:0] deadlock_timer = 20'd0;
 
     always @(posedge clk or posedge reset) begin

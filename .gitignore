@@ -8,6 +8,7 @@
 */hc_output/
 */pll_sim/
 */.qsys_edit/
+Camera_Setup/.gitignore
 
 .old/
 
@@ -39,3 +40,4 @@
 *.qws
 *.qar
 *.qarlog
+
