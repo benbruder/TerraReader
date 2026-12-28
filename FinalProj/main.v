@@ -5,6 +5,7 @@ module main (
     input  wire        KEY0,          // Physical Pin B8 (Active-Low Reset)
     input  wire        SW0,          // Physical Pin C10 (Freeze Memory Bus and Caputure)
     inout  wire [15:0] ARDUINO_IO,    // Arduino Interface
+    inout  wire [15:0] GPIO,           // GPIO Interface
     output wire [9:0]  LEDR,          // Debug LEDs
     
     // Physical VGA Output Pins
@@ -240,6 +241,48 @@ module main (
         .VGA_B      (VGA_B)
     );
 
+    // SPI stuff bc I'm cool like that
+
+    wire        crop_wr_en, crop_done, crop_buf_rdy;
+    wire [12:0] crop_wr_addr;
+    wire [15:0] crop_wr_data;
+
+    center_crop_tap u_crop_tap (
+		  .pix_clk             (pclk),
+		  .rst                 (sys_reset),
+		  .pix_x               (cap_x),
+		  .pix_y               ({1'b0, cap_y}),
+		  .pix_valid           (cap_we),
+		  .pix_rgb565          (cap_pixel),
+		  .buf_ready_for_write (crop_buf_rdy),
+		  .wr_en               (crop_wr_en),
+		  .wr_addr             (crop_wr_addr),
+		  .wr_data             (crop_wr_data),
+		  .crop_done           (crop_done)
+	 );
+
+	 plate_spi_bridge u_spi_bridge (
+		  .wr_clk              (pclk),
+		  .wr_rst              (sys_reset),
+		  .wr_en               (crop_wr_en),
+		  .wr_addr             (crop_wr_addr),
+		  .wr_data             (crop_wr_data),
+		  .crop_done           (crop_done),
+		  .buf_ready_for_write (crop_buf_rdy),
+		  .meta_det_logit      (16'sd2048),      // +1.0 in Q4.11 (test placeholder)
+		  .meta_flags          (16'h0001),       // bit 0 = valid
+		  .meta_tl_x           (16'd256), .meta_tl_y (16'd208),
+		  .meta_tr_x           (16'd383), .meta_tr_y (16'd208),
+		  .meta_br_x           (16'd383), .meta_br_y (16'd271),
+		  .meta_bl_x           (16'd256), .meta_bl_y (16'd271),
+		  .sys_clk             (MAX10_CLK1_50),
+		  .sys_rst             (sys_reset),
+		  .spi_sclk            (GPIO[13]),
+		  .spi_cs_n            (GPIO[10]),
+		  .spi_miso            (GPIO[12]),
+		  .frame_ready         (GPIO[9])
+	 );
+
     // Debug LEDs
     assign LEDR[0]   = pll_locked;
     assign LEDR[1]   = ready;
@@ -247,6 +290,8 @@ module main (
     assign LEDR[3]   = mem_frozen;
     assign LEDR[4]   = cam_fifo_full;
     assign LEDR[5]   = frozen_ready;
-    assign LEDR[9:6] = 4'b0;
+	 assign LEDR[9] = crop_buf_rdy;   // Should be ON (1) if CS_N is idle high
+	 assign LEDR[8] = GPIO[9];        // Turns ON once center_crop_tap fires crop_done
+    assign LEDR[7:6] = 2'b0;
 
 endmodule
