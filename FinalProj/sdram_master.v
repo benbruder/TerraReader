@@ -26,7 +26,10 @@ module sdram_master (
     input  wire [9:0]  rd_fifo_usedw,
     output reg         rd_fifo_wrreq,
     output reg  [15:0] rd_fifo_data,
-    output reg         rd_fifo_sclr
+    output reg         rd_fifo_sclr,
+	 
+	 input  wire        freeze,
+	 output wire        frozen_ready
 );
 
     localparam [19:0] FRAME_MAX_OFFSET = 20'd614398; // 640 * 480 * 2 - 2
@@ -72,6 +75,16 @@ module sdram_master (
 
     assign wr_fifo_rdreq = ((state == STATE_WRITE) && avl_write && !avl_waitrequest) ||
                            cam_drain_rdreq;
+	 
+	// Synchronize mechanical switch SW[0] into the 50 MHz SDRAM domain
+    reg [1:0] freeze_sync;
+    always @(posedge clk or posedge reset) begin
+        if (reset) freeze_sync <= 2'b00;
+        else       freeze_sync <= {freeze_sync[0], freeze};
+    end
+
+    wire frozen_at_buf0 = freeze_sync[1] && (read_buf == 2'd0);
+    assign frozen_ready = frozen_at_buf0;
 
     always @(posedge clk or posedge reset) begin
         if (reset) begin
@@ -143,40 +156,42 @@ module sdram_master (
                 end
 
                 STATE_IDLE: begin
-                    // Priority 1: Re-anchor VGA read pointer & swap in newest completed frame
-                    if (vga_sync_pending) begin
-                        read_offset      <= 20'd0;
-                        rd_fifo_sclr     <= 1'b1;
-                        vga_sync_pending <= 1'b0;
-                        if (new_frame_ready) begin
-                            read_buf        <= ready_buf;
-                            ready_buf       <= read_buf;
-                            new_frame_ready <= 1'b0;
-                        end
-                    end
-                    // Priority 2: Drain camera FIFO tail during VSYNC, then publish completed frame
-                    else if (cam_sync_pending) begin
-                        if (!(clean_cam_vsync && !wr_fifo_empty)) begin
-                            write_offset     <= 20'd0;
-                            write_buf        <= ready_buf;
-                            ready_buf        <= write_buf;
-                            new_frame_ready  <= 1'b1;
-                            cam_sync_pending <= 1'b0;
-                        end
-                    end
-                    // Priority 3: Keep VGA FIFO fed
-                    else if (rd_fifo_usedw < 10'd256) begin
-                        burst_count <= 10'd256;
-                        avl_read    <= 1'b1;
-                        state       <= STATE_READ;
-                    end
-                    // Priority 4: Write camera burst to SDRAM
-                    else if (wr_fifo_usedw >= 10'd128) begin
-                        burst_count <= 10'd128;
-                        avl_write   <= 1'b1;
-                        state       <= STATE_WRITE;
+                // Priority 1: VGA VSYNC — keep reading Buffer 0, block swaps once frozen
+                if (vga_sync_pending) begin
+                    read_offset      <= 20'd0;
+                    rd_fifo_sclr     <= 1'b1;
+                    vga_sync_pending <= 1'b0;
+                    if (new_frame_ready && !frozen_at_buf0) begin
+                        read_buf        <= ready_buf;
+                        ready_buf       <= read_buf;
+                        new_frame_ready <= 1'b0;
                     end
                 end
+                // Priority 2: Camera VSYNC — drop pending swaps while frozen
+                else if (cam_sync_pending) begin
+                    if (frozen_at_buf0) begin
+                        cam_sync_pending <= 1'b0;
+                    end else if (!(clean_cam_vsync && !wr_fifo_empty)) begin
+                        write_offset     <= 20'd0;
+                        write_buf        <= ready_buf;
+                        ready_buf        <= write_buf;
+                        new_frame_ready  <= 1'b1;
+                        cam_sync_pending <= 1'b0;
+                    end
+                end
+                // Priority 3: VGA Read Burst — stays live so monitor displays frozen Buffer 0
+                else if (rd_fifo_usedw < 10'd256) begin
+                    burst_count <= 10'd256;
+                    avl_read    <= 1'b1;
+                    state       <= STATE_READ;
+                end
+                // Priority 4: Camera Write Burst — paused while frozen
+                else if (!frozen_at_buf0 && wr_fifo_usedw >= 10'd128) begin
+                    burst_count <= 10'd128;
+                    avl_write   <= 1'b1;
+                    state       <= STATE_WRITE;
+                end
+            end
 
                 STATE_WRITE: begin
                     if (avl_waitrequest == 1'b0) begin

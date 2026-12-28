@@ -3,6 +3,7 @@ module main (
 	
     input  wire        MAX10_CLK1_50, // Physical Pin P11 (50MHz Oscillator)
     input  wire        KEY0,          // Physical Pin B8 (Active-Low Reset)
+    input  wire        SW0,          // Physical Pin C10 (Freeze Memory Bus and Caputure)
     inout  wire [15:0] ARDUINO_IO,    // Arduino Interface
     output wire [9:0]  LEDR,          // Debug LEDs
     
@@ -135,6 +136,8 @@ module main (
     wire        rd_fifo_sclr;
 
     wire mem_frozen;
+    wire frozen_ready;
+    wire jtag_freeze;
 
     sdram_master master_fsm (
         .clk               (MAX10_CLK1_50),
@@ -164,25 +167,29 @@ module main (
         .rd_fifo_usedw     (rd_fifo_usedw),
         .rd_fifo_wrreq     (rd_fifo_wrreq),
         .rd_fifo_data      (rd_fifo_data_in),
-        .rd_fifo_sclr      (rd_fifo_sclr)
+        .rd_fifo_sclr      (rd_fifo_sclr),
+
+        .freeze            (SW0 || jtag_freeze),
+        .frozen_ready      (frozen_ready)
     );
 
     sdram_system qsys_sdram (
         .clk_clk                 (MAX10_CLK1_50),
         .reset_reset_n           (!sys_reset),
 
-        // Avalon Slave Port (Hooked to Master FSM)
-        .sdram_slave_address     (avl_address),
-        .sdram_slave_byteenable_n(2'b00),
-        .sdram_slave_chipselect  (1'b1),
-        .sdram_slave_writedata   (avl_writedata),
-        .sdram_slave_read_n      (!avl_read),
-        .sdram_slave_write_n     (!avl_write),
-        .sdram_slave_readdata    (avl_readdata),
+        // Avalon-MM Pipeline Bridge s0 (Active-High!)
+        .sdram_slave_waitrequest  (avl_waitrequest),
+        .sdram_slave_readdata     (avl_readdata),
         .sdram_slave_readdatavalid(avl_readdatavalid),
-        .sdram_slave_waitrequest (avl_waitrequest),
+        .sdram_slave_burstcount   (1'b1),
+        .sdram_slave_writedata    (avl_writedata),
+        .sdram_slave_address      (avl_address),
+        .sdram_slave_write        (avl_write),
+        .sdram_slave_read         (avl_read),
+        .sdram_slave_byteenable   (2'b11),
+        .sdram_slave_debugaccess  (1'b0),
 
-        // Physical SDRAM Pins (Exported to the board)
+        // Physical SDRAM Pins
         .sdram_wire_addr         (DRAM_ADDR),
         .sdram_wire_ba           (DRAM_BA),
         .sdram_wire_cas_n        (DRAM_CAS_N),
@@ -191,7 +198,10 @@ module main (
         .sdram_wire_dq           (DRAM_DQ),
         .sdram_wire_dqm          ({DRAM_UDQM, DRAM_LDQM}),
         .sdram_wire_ras_n        (DRAM_RAS_N),
-        .sdram_wire_we_n         (DRAM_WE_N)
+        .sdram_wire_we_n         (DRAM_WE_N),
+
+        .pio_freeze_export (jtag_freeze),
+        .pio_frozen_export (frozen_ready),
     );
 
     // ==========================================
@@ -236,6 +246,7 @@ module main (
     assign LEDR[2]   = vga_fifo_empty;
     assign LEDR[3]   = mem_frozen;
     assign LEDR[4]   = cam_fifo_full;
-    assign LEDR[9:5] = 5'b0;
+    assign LEDR[5]   = frozen_ready;
+    assign LEDR[9:6] = 4'b0;
 
 endmodule

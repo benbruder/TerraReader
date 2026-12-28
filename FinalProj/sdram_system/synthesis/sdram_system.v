@@ -5,16 +5,19 @@
 `timescale 1 ps / 1 ps
 module sdram_system (
 		input  wire        clk_clk,                   //         clk.clk
+		output wire        pio_freeze_export,         //  pio_freeze.export
+		input  wire        pio_frozen_export,         //  pio_frozen.export
 		input  wire        reset_reset_n,             //       reset.reset_n
-		input  wire [24:0] sdram_slave_address,       // sdram_slave.address
-		input  wire [1:0]  sdram_slave_byteenable_n,  //            .byteenable_n
-		input  wire        sdram_slave_chipselect,    //            .chipselect
-		input  wire [15:0] sdram_slave_writedata,     //            .writedata
-		input  wire        sdram_slave_read_n,        //            .read_n
-		input  wire        sdram_slave_write_n,       //            .write_n
+		output wire        sdram_slave_waitrequest,   // sdram_slave.waitrequest
 		output wire [15:0] sdram_slave_readdata,      //            .readdata
 		output wire        sdram_slave_readdatavalid, //            .readdatavalid
-		output wire        sdram_slave_waitrequest,   //            .waitrequest
+		input  wire [0:0]  sdram_slave_burstcount,    //            .burstcount
+		input  wire [15:0] sdram_slave_writedata,     //            .writedata
+		input  wire [25:0] sdram_slave_address,       //            .address
+		input  wire        sdram_slave_write,         //            .write
+		input  wire        sdram_slave_read,          //            .read
+		input  wire [1:0]  sdram_slave_byteenable,    //            .byteenable
+		input  wire        sdram_slave_debugaccess,   //            .debugaccess
 		output wire [12:0] sdram_wire_addr,           //  sdram_wire.addr
 		output wire [1:0]  sdram_wire_ba,             //            .ba
 		output wire        sdram_wire_cas_n,          //            .cas_n
@@ -26,29 +29,177 @@ module sdram_system (
 		output wire        sdram_wire_we_n            //            .we_n
 	);
 
-	wire    rst_controller_reset_out_reset; // rst_controller:reset_out -> new_sdram_controller_0:reset_n
+	wire         mm_bridge_0_m0_waitrequest;                                // mm_interconnect_0:mm_bridge_0_m0_waitrequest -> mm_bridge_0:m0_waitrequest
+	wire  [15:0] mm_bridge_0_m0_readdata;                                   // mm_interconnect_0:mm_bridge_0_m0_readdata -> mm_bridge_0:m0_readdata
+	wire         mm_bridge_0_m0_debugaccess;                                // mm_bridge_0:m0_debugaccess -> mm_interconnect_0:mm_bridge_0_m0_debugaccess
+	wire  [25:0] mm_bridge_0_m0_address;                                    // mm_bridge_0:m0_address -> mm_interconnect_0:mm_bridge_0_m0_address
+	wire         mm_bridge_0_m0_read;                                       // mm_bridge_0:m0_read -> mm_interconnect_0:mm_bridge_0_m0_read
+	wire   [1:0] mm_bridge_0_m0_byteenable;                                 // mm_bridge_0:m0_byteenable -> mm_interconnect_0:mm_bridge_0_m0_byteenable
+	wire         mm_bridge_0_m0_readdatavalid;                              // mm_interconnect_0:mm_bridge_0_m0_readdatavalid -> mm_bridge_0:m0_readdatavalid
+	wire  [15:0] mm_bridge_0_m0_writedata;                                  // mm_bridge_0:m0_writedata -> mm_interconnect_0:mm_bridge_0_m0_writedata
+	wire         mm_bridge_0_m0_write;                                      // mm_bridge_0:m0_write -> mm_interconnect_0:mm_bridge_0_m0_write
+	wire   [0:0] mm_bridge_0_m0_burstcount;                                 // mm_bridge_0:m0_burstcount -> mm_interconnect_0:mm_bridge_0_m0_burstcount
+	wire  [31:0] master_0_master_readdata;                                  // mm_interconnect_0:master_0_master_readdata -> master_0:master_readdata
+	wire         master_0_master_waitrequest;                               // mm_interconnect_0:master_0_master_waitrequest -> master_0:master_waitrequest
+	wire  [31:0] master_0_master_address;                                   // master_0:master_address -> mm_interconnect_0:master_0_master_address
+	wire         master_0_master_read;                                      // master_0:master_read -> mm_interconnect_0:master_0_master_read
+	wire   [3:0] master_0_master_byteenable;                                // master_0:master_byteenable -> mm_interconnect_0:master_0_master_byteenable
+	wire         master_0_master_readdatavalid;                             // mm_interconnect_0:master_0_master_readdatavalid -> master_0:master_readdatavalid
+	wire         master_0_master_write;                                     // master_0:master_write -> mm_interconnect_0:master_0_master_write
+	wire  [31:0] master_0_master_writedata;                                 // master_0:master_writedata -> mm_interconnect_0:master_0_master_writedata
+	wire         mm_interconnect_0_new_sdram_controller_0_s1_chipselect;    // mm_interconnect_0:new_sdram_controller_0_s1_chipselect -> new_sdram_controller_0:az_cs
+	wire  [15:0] mm_interconnect_0_new_sdram_controller_0_s1_readdata;      // new_sdram_controller_0:za_data -> mm_interconnect_0:new_sdram_controller_0_s1_readdata
+	wire         mm_interconnect_0_new_sdram_controller_0_s1_waitrequest;   // new_sdram_controller_0:za_waitrequest -> mm_interconnect_0:new_sdram_controller_0_s1_waitrequest
+	wire  [24:0] mm_interconnect_0_new_sdram_controller_0_s1_address;       // mm_interconnect_0:new_sdram_controller_0_s1_address -> new_sdram_controller_0:az_addr
+	wire         mm_interconnect_0_new_sdram_controller_0_s1_read;          // mm_interconnect_0:new_sdram_controller_0_s1_read -> new_sdram_controller_0:az_rd_n
+	wire   [1:0] mm_interconnect_0_new_sdram_controller_0_s1_byteenable;    // mm_interconnect_0:new_sdram_controller_0_s1_byteenable -> new_sdram_controller_0:az_be_n
+	wire         mm_interconnect_0_new_sdram_controller_0_s1_readdatavalid; // new_sdram_controller_0:za_valid -> mm_interconnect_0:new_sdram_controller_0_s1_readdatavalid
+	wire         mm_interconnect_0_new_sdram_controller_0_s1_write;         // mm_interconnect_0:new_sdram_controller_0_s1_write -> new_sdram_controller_0:az_wr_n
+	wire  [15:0] mm_interconnect_0_new_sdram_controller_0_s1_writedata;     // mm_interconnect_0:new_sdram_controller_0_s1_writedata -> new_sdram_controller_0:az_data
+	wire  [31:0] mm_interconnect_0_pio_frozen_s1_readdata;                  // pio_frozen:readdata -> mm_interconnect_0:pio_frozen_s1_readdata
+	wire   [1:0] mm_interconnect_0_pio_frozen_s1_address;                   // mm_interconnect_0:pio_frozen_s1_address -> pio_frozen:address
+	wire         mm_interconnect_0_pio_freeze_s1_chipselect;                // mm_interconnect_0:pio_freeze_s1_chipselect -> pio_freeze:chipselect
+	wire  [31:0] mm_interconnect_0_pio_freeze_s1_readdata;                  // pio_freeze:readdata -> mm_interconnect_0:pio_freeze_s1_readdata
+	wire   [1:0] mm_interconnect_0_pio_freeze_s1_address;                   // mm_interconnect_0:pio_freeze_s1_address -> pio_freeze:address
+	wire         mm_interconnect_0_pio_freeze_s1_write;                     // mm_interconnect_0:pio_freeze_s1_write -> pio_freeze:write_n
+	wire  [31:0] mm_interconnect_0_pio_freeze_s1_writedata;                 // mm_interconnect_0:pio_freeze_s1_writedata -> pio_freeze:writedata
+	wire         rst_controller_reset_out_reset;                            // rst_controller:reset_out -> [mm_bridge_0:reset, mm_interconnect_0:master_0_clk_reset_reset_bridge_in_reset_reset, mm_interconnect_0:mm_bridge_0_reset_reset_bridge_in_reset_reset, pio_freeze:reset_n, pio_frozen:reset_n]
+	wire         rst_controller_001_reset_out_reset;                        // rst_controller_001:reset_out -> [mm_interconnect_0:new_sdram_controller_0_reset_reset_bridge_in_reset_reset, new_sdram_controller_0:reset_n]
+	wire         master_0_master_reset_reset;                               // master_0:master_reset_reset -> rst_controller_001:reset_in1
+
+	sdram_system_master_0 #(
+		.USE_PLI     (0),
+		.PLI_PORT    (50000),
+		.FIFO_DEPTHS (2)
+	) master_0 (
+		.clk_clk              (clk_clk),                       //          clk.clk
+		.clk_reset_reset      (~reset_reset_n),                //    clk_reset.reset
+		.master_address       (master_0_master_address),       //       master.address
+		.master_readdata      (master_0_master_readdata),      //             .readdata
+		.master_read          (master_0_master_read),          //             .read
+		.master_write         (master_0_master_write),         //             .write
+		.master_writedata     (master_0_master_writedata),     //             .writedata
+		.master_waitrequest   (master_0_master_waitrequest),   //             .waitrequest
+		.master_readdatavalid (master_0_master_readdatavalid), //             .readdatavalid
+		.master_byteenable    (master_0_master_byteenable),    //             .byteenable
+		.master_reset_reset   (master_0_master_reset_reset)    // master_reset.reset
+	);
+
+	altera_avalon_mm_bridge #(
+		.DATA_WIDTH        (16),
+		.SYMBOL_WIDTH      (8),
+		.HDL_ADDR_WIDTH    (26),
+		.BURSTCOUNT_WIDTH  (1),
+		.PIPELINE_COMMAND  (1),
+		.PIPELINE_RESPONSE (1)
+	) mm_bridge_0 (
+		.clk              (clk_clk),                        //   clk.clk
+		.reset            (rst_controller_reset_out_reset), // reset.reset
+		.s0_waitrequest   (sdram_slave_waitrequest),        //    s0.waitrequest
+		.s0_readdata      (sdram_slave_readdata),           //      .readdata
+		.s0_readdatavalid (sdram_slave_readdatavalid),      //      .readdatavalid
+		.s0_burstcount    (sdram_slave_burstcount),         //      .burstcount
+		.s0_writedata     (sdram_slave_writedata),          //      .writedata
+		.s0_address       (sdram_slave_address),            //      .address
+		.s0_write         (sdram_slave_write),              //      .write
+		.s0_read          (sdram_slave_read),               //      .read
+		.s0_byteenable    (sdram_slave_byteenable),         //      .byteenable
+		.s0_debugaccess   (sdram_slave_debugaccess),        //      .debugaccess
+		.m0_waitrequest   (mm_bridge_0_m0_waitrequest),     //    m0.waitrequest
+		.m0_readdata      (mm_bridge_0_m0_readdata),        //      .readdata
+		.m0_readdatavalid (mm_bridge_0_m0_readdatavalid),   //      .readdatavalid
+		.m0_burstcount    (mm_bridge_0_m0_burstcount),      //      .burstcount
+		.m0_writedata     (mm_bridge_0_m0_writedata),       //      .writedata
+		.m0_address       (mm_bridge_0_m0_address),         //      .address
+		.m0_write         (mm_bridge_0_m0_write),           //      .write
+		.m0_read          (mm_bridge_0_m0_read),            //      .read
+		.m0_byteenable    (mm_bridge_0_m0_byteenable),      //      .byteenable
+		.m0_debugaccess   (mm_bridge_0_m0_debugaccess),     //      .debugaccess
+		.s0_response      (),                               // (terminated)
+		.m0_response      (2'b00)                           // (terminated)
+	);
 
 	sdram_system_new_sdram_controller_0 new_sdram_controller_0 (
-		.clk            (clk_clk),                         //   clk.clk
-		.reset_n        (~rst_controller_reset_out_reset), // reset.reset_n
-		.az_addr        (sdram_slave_address),             //    s1.address
-		.az_be_n        (sdram_slave_byteenable_n),        //      .byteenable_n
-		.az_cs          (sdram_slave_chipselect),          //      .chipselect
-		.az_data        (sdram_slave_writedata),           //      .writedata
-		.az_rd_n        (sdram_slave_read_n),              //      .read_n
-		.az_wr_n        (sdram_slave_write_n),             //      .write_n
-		.za_data        (sdram_slave_readdata),            //      .readdata
-		.za_valid       (sdram_slave_readdatavalid),       //      .readdatavalid
-		.za_waitrequest (sdram_slave_waitrequest),         //      .waitrequest
-		.zs_addr        (sdram_wire_addr),                 //  wire.export
-		.zs_ba          (sdram_wire_ba),                   //      .export
-		.zs_cas_n       (sdram_wire_cas_n),                //      .export
-		.zs_cke         (sdram_wire_cke),                  //      .export
-		.zs_cs_n        (sdram_wire_cs_n),                 //      .export
-		.zs_dq          (sdram_wire_dq),                   //      .export
-		.zs_dqm         (sdram_wire_dqm),                  //      .export
-		.zs_ras_n       (sdram_wire_ras_n),                //      .export
-		.zs_we_n        (sdram_wire_we_n)                  //      .export
+		.clk            (clk_clk),                                                   //   clk.clk
+		.reset_n        (~rst_controller_001_reset_out_reset),                       // reset.reset_n
+		.az_addr        (mm_interconnect_0_new_sdram_controller_0_s1_address),       //    s1.address
+		.az_be_n        (~mm_interconnect_0_new_sdram_controller_0_s1_byteenable),   //      .byteenable_n
+		.az_cs          (mm_interconnect_0_new_sdram_controller_0_s1_chipselect),    //      .chipselect
+		.az_data        (mm_interconnect_0_new_sdram_controller_0_s1_writedata),     //      .writedata
+		.az_rd_n        (~mm_interconnect_0_new_sdram_controller_0_s1_read),         //      .read_n
+		.az_wr_n        (~mm_interconnect_0_new_sdram_controller_0_s1_write),        //      .write_n
+		.za_data        (mm_interconnect_0_new_sdram_controller_0_s1_readdata),      //      .readdata
+		.za_valid       (mm_interconnect_0_new_sdram_controller_0_s1_readdatavalid), //      .readdatavalid
+		.za_waitrequest (mm_interconnect_0_new_sdram_controller_0_s1_waitrequest),   //      .waitrequest
+		.zs_addr        (sdram_wire_addr),                                           //  wire.export
+		.zs_ba          (sdram_wire_ba),                                             //      .export
+		.zs_cas_n       (sdram_wire_cas_n),                                          //      .export
+		.zs_cke         (sdram_wire_cke),                                            //      .export
+		.zs_cs_n        (sdram_wire_cs_n),                                           //      .export
+		.zs_dq          (sdram_wire_dq),                                             //      .export
+		.zs_dqm         (sdram_wire_dqm),                                            //      .export
+		.zs_ras_n       (sdram_wire_ras_n),                                          //      .export
+		.zs_we_n        (sdram_wire_we_n)                                            //      .export
+	);
+
+	sdram_system_pio_freeze pio_freeze (
+		.clk        (clk_clk),                                    //                 clk.clk
+		.reset_n    (~rst_controller_reset_out_reset),            //               reset.reset_n
+		.address    (mm_interconnect_0_pio_freeze_s1_address),    //                  s1.address
+		.write_n    (~mm_interconnect_0_pio_freeze_s1_write),     //                    .write_n
+		.writedata  (mm_interconnect_0_pio_freeze_s1_writedata),  //                    .writedata
+		.chipselect (mm_interconnect_0_pio_freeze_s1_chipselect), //                    .chipselect
+		.readdata   (mm_interconnect_0_pio_freeze_s1_readdata),   //                    .readdata
+		.out_port   (pio_freeze_export)                           // external_connection.export
+	);
+
+	sdram_system_pio_frozen pio_frozen (
+		.clk      (clk_clk),                                  //                 clk.clk
+		.reset_n  (~rst_controller_reset_out_reset),          //               reset.reset_n
+		.address  (mm_interconnect_0_pio_frozen_s1_address),  //                  s1.address
+		.readdata (mm_interconnect_0_pio_frozen_s1_readdata), //                    .readdata
+		.in_port  (pio_frozen_export)                         // external_connection.export
+	);
+
+	sdram_system_mm_interconnect_0 mm_interconnect_0 (
+		.clk_0_clk_clk                                            (clk_clk),                                                   //                                          clk_0_clk.clk
+		.master_0_clk_reset_reset_bridge_in_reset_reset           (rst_controller_reset_out_reset),                            //           master_0_clk_reset_reset_bridge_in_reset.reset
+		.mm_bridge_0_reset_reset_bridge_in_reset_reset            (rst_controller_reset_out_reset),                            //            mm_bridge_0_reset_reset_bridge_in_reset.reset
+		.new_sdram_controller_0_reset_reset_bridge_in_reset_reset (rst_controller_001_reset_out_reset),                        // new_sdram_controller_0_reset_reset_bridge_in_reset.reset
+		.master_0_master_address                                  (master_0_master_address),                                   //                                    master_0_master.address
+		.master_0_master_waitrequest                              (master_0_master_waitrequest),                               //                                                   .waitrequest
+		.master_0_master_byteenable                               (master_0_master_byteenable),                                //                                                   .byteenable
+		.master_0_master_read                                     (master_0_master_read),                                      //                                                   .read
+		.master_0_master_readdata                                 (master_0_master_readdata),                                  //                                                   .readdata
+		.master_0_master_readdatavalid                            (master_0_master_readdatavalid),                             //                                                   .readdatavalid
+		.master_0_master_write                                    (master_0_master_write),                                     //                                                   .write
+		.master_0_master_writedata                                (master_0_master_writedata),                                 //                                                   .writedata
+		.mm_bridge_0_m0_address                                   (mm_bridge_0_m0_address),                                    //                                     mm_bridge_0_m0.address
+		.mm_bridge_0_m0_waitrequest                               (mm_bridge_0_m0_waitrequest),                                //                                                   .waitrequest
+		.mm_bridge_0_m0_burstcount                                (mm_bridge_0_m0_burstcount),                                 //                                                   .burstcount
+		.mm_bridge_0_m0_byteenable                                (mm_bridge_0_m0_byteenable),                                 //                                                   .byteenable
+		.mm_bridge_0_m0_read                                      (mm_bridge_0_m0_read),                                       //                                                   .read
+		.mm_bridge_0_m0_readdata                                  (mm_bridge_0_m0_readdata),                                   //                                                   .readdata
+		.mm_bridge_0_m0_readdatavalid                             (mm_bridge_0_m0_readdatavalid),                              //                                                   .readdatavalid
+		.mm_bridge_0_m0_write                                     (mm_bridge_0_m0_write),                                      //                                                   .write
+		.mm_bridge_0_m0_writedata                                 (mm_bridge_0_m0_writedata),                                  //                                                   .writedata
+		.mm_bridge_0_m0_debugaccess                               (mm_bridge_0_m0_debugaccess),                                //                                                   .debugaccess
+		.new_sdram_controller_0_s1_address                        (mm_interconnect_0_new_sdram_controller_0_s1_address),       //                          new_sdram_controller_0_s1.address
+		.new_sdram_controller_0_s1_write                          (mm_interconnect_0_new_sdram_controller_0_s1_write),         //                                                   .write
+		.new_sdram_controller_0_s1_read                           (mm_interconnect_0_new_sdram_controller_0_s1_read),          //                                                   .read
+		.new_sdram_controller_0_s1_readdata                       (mm_interconnect_0_new_sdram_controller_0_s1_readdata),      //                                                   .readdata
+		.new_sdram_controller_0_s1_writedata                      (mm_interconnect_0_new_sdram_controller_0_s1_writedata),     //                                                   .writedata
+		.new_sdram_controller_0_s1_byteenable                     (mm_interconnect_0_new_sdram_controller_0_s1_byteenable),    //                                                   .byteenable
+		.new_sdram_controller_0_s1_readdatavalid                  (mm_interconnect_0_new_sdram_controller_0_s1_readdatavalid), //                                                   .readdatavalid
+		.new_sdram_controller_0_s1_waitrequest                    (mm_interconnect_0_new_sdram_controller_0_s1_waitrequest),   //                                                   .waitrequest
+		.new_sdram_controller_0_s1_chipselect                     (mm_interconnect_0_new_sdram_controller_0_s1_chipselect),    //                                                   .chipselect
+		.pio_freeze_s1_address                                    (mm_interconnect_0_pio_freeze_s1_address),                   //                                      pio_freeze_s1.address
+		.pio_freeze_s1_write                                      (mm_interconnect_0_pio_freeze_s1_write),                     //                                                   .write
+		.pio_freeze_s1_readdata                                   (mm_interconnect_0_pio_freeze_s1_readdata),                  //                                                   .readdata
+		.pio_freeze_s1_writedata                                  (mm_interconnect_0_pio_freeze_s1_writedata),                 //                                                   .writedata
+		.pio_freeze_s1_chipselect                                 (mm_interconnect_0_pio_freeze_s1_chipselect),                //                                                   .chipselect
+		.pio_frozen_s1_address                                    (mm_interconnect_0_pio_frozen_s1_address),                   //                                      pio_frozen_s1.address
+		.pio_frozen_s1_readdata                                   (mm_interconnect_0_pio_frozen_s1_readdata)                   //                                                   .readdata
 	);
 
 	altera_reset_controller #(
@@ -112,6 +263,69 @@ module sdram_system (
 		.reset_req_in14 (1'b0),                           // (terminated)
 		.reset_in15     (1'b0),                           // (terminated)
 		.reset_req_in15 (1'b0)                            // (terminated)
+	);
+
+	altera_reset_controller #(
+		.NUM_RESET_INPUTS          (2),
+		.OUTPUT_RESET_SYNC_EDGES   ("deassert"),
+		.SYNC_DEPTH                (2),
+		.RESET_REQUEST_PRESENT     (0),
+		.RESET_REQ_WAIT_TIME       (1),
+		.MIN_RST_ASSERTION_TIME    (3),
+		.RESET_REQ_EARLY_DSRT_TIME (1),
+		.USE_RESET_REQUEST_IN0     (0),
+		.USE_RESET_REQUEST_IN1     (0),
+		.USE_RESET_REQUEST_IN2     (0),
+		.USE_RESET_REQUEST_IN3     (0),
+		.USE_RESET_REQUEST_IN4     (0),
+		.USE_RESET_REQUEST_IN5     (0),
+		.USE_RESET_REQUEST_IN6     (0),
+		.USE_RESET_REQUEST_IN7     (0),
+		.USE_RESET_REQUEST_IN8     (0),
+		.USE_RESET_REQUEST_IN9     (0),
+		.USE_RESET_REQUEST_IN10    (0),
+		.USE_RESET_REQUEST_IN11    (0),
+		.USE_RESET_REQUEST_IN12    (0),
+		.USE_RESET_REQUEST_IN13    (0),
+		.USE_RESET_REQUEST_IN14    (0),
+		.USE_RESET_REQUEST_IN15    (0),
+		.ADAPT_RESET_REQUEST       (0)
+	) rst_controller_001 (
+		.reset_in0      (~reset_reset_n),                     // reset_in0.reset
+		.reset_in1      (master_0_master_reset_reset),        // reset_in1.reset
+		.clk            (clk_clk),                            //       clk.clk
+		.reset_out      (rst_controller_001_reset_out_reset), // reset_out.reset
+		.reset_req      (),                                   // (terminated)
+		.reset_req_in0  (1'b0),                               // (terminated)
+		.reset_req_in1  (1'b0),                               // (terminated)
+		.reset_in2      (1'b0),                               // (terminated)
+		.reset_req_in2  (1'b0),                               // (terminated)
+		.reset_in3      (1'b0),                               // (terminated)
+		.reset_req_in3  (1'b0),                               // (terminated)
+		.reset_in4      (1'b0),                               // (terminated)
+		.reset_req_in4  (1'b0),                               // (terminated)
+		.reset_in5      (1'b0),                               // (terminated)
+		.reset_req_in5  (1'b0),                               // (terminated)
+		.reset_in6      (1'b0),                               // (terminated)
+		.reset_req_in6  (1'b0),                               // (terminated)
+		.reset_in7      (1'b0),                               // (terminated)
+		.reset_req_in7  (1'b0),                               // (terminated)
+		.reset_in8      (1'b0),                               // (terminated)
+		.reset_req_in8  (1'b0),                               // (terminated)
+		.reset_in9      (1'b0),                               // (terminated)
+		.reset_req_in9  (1'b0),                               // (terminated)
+		.reset_in10     (1'b0),                               // (terminated)
+		.reset_req_in10 (1'b0),                               // (terminated)
+		.reset_in11     (1'b0),                               // (terminated)
+		.reset_req_in11 (1'b0),                               // (terminated)
+		.reset_in12     (1'b0),                               // (terminated)
+		.reset_req_in12 (1'b0),                               // (terminated)
+		.reset_in13     (1'b0),                               // (terminated)
+		.reset_req_in13 (1'b0),                               // (terminated)
+		.reset_in14     (1'b0),                               // (terminated)
+		.reset_req_in14 (1'b0),                               // (terminated)
+		.reset_in15     (1'b0),                               // (terminated)
+		.reset_req_in15 (1'b0)                                // (terminated)
 	);
 
 endmodule

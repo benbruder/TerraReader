@@ -1,38 +1,110 @@
 Info: Starting: Create block symbol file (.bsf)
-Info: qsys-generate "C:\Users\Ben\Documents\Quartus Projects\IPFInalProject\sdram_system.qsys" --block-symbol-file --output-directory="C:\Users\Ben\Documents\Quartus Projects\IPFInalProject\sdram_system" --family="MAX 10" --part=10M50DAF484C7G
-Progress: Loading IPFInalProject/sdram_system.qsys
+Info: qsys-generate "C:\Users\Ben\Documents\Quartus Projects\IPFInalProject\FinalProj\sdram_system.qsys" --block-symbol-file --output-directory="C:\Users\Ben\Documents\Quartus Projects\IPFInalProject\FinalProj\sdram_system" --family="MAX 10" --part=10M50DAF484C7G
+Progress: Loading FinalProj/sdram_system.qsys
 Progress: Reading input file
 Progress: Adding clk_0 [clock_source 18.1]
 Progress: Parameterizing module clk_0
+Progress: Adding master_0 [altera_jtag_avalon_master 18.1]
+Progress: Parameterizing module master_0
+Progress: Adding mm_bridge_0 [altera_avalon_mm_bridge 18.1]
+Progress: Parameterizing module mm_bridge_0
 Progress: Adding new_sdram_controller_0 [altera_avalon_new_sdram_controller 18.1]
 Progress: Parameterizing module new_sdram_controller_0
+Progress: Adding pio_freeze [altera_avalon_pio 18.1]
+Progress: Parameterizing module pio_freeze
+Progress: Adding pio_frozen [altera_avalon_pio 18.1]
+Progress: Parameterizing module pio_frozen
 Progress: Building connections
 Progress: Parameterizing connections
 Progress: Validating
 Progress: Done reading input file
 Info: sdram_system.new_sdram_controller_0: SDRAM Controller will only be supported in Quartus Prime Standard Edition in the future release.
+Info: sdram_system.pio_frozen: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
 Info: qsys-generate succeeded.
 Info: Finished: Create block symbol file (.bsf)
 Info: 
 Info: Starting: Create HDL design files for synthesis
-Info: qsys-generate "C:\Users\Ben\Documents\Quartus Projects\IPFInalProject\sdram_system.qsys" --synthesis=VERILOG --output-directory="C:\Users\Ben\Documents\Quartus Projects\IPFInalProject\sdram_system\synthesis" --family="MAX 10" --part=10M50DAF484C7G
-Progress: Loading IPFInalProject/sdram_system.qsys
+Info: qsys-generate "C:\Users\Ben\Documents\Quartus Projects\IPFInalProject\FinalProj\sdram_system.qsys" --synthesis=VERILOG --output-directory="C:\Users\Ben\Documents\Quartus Projects\IPFInalProject\FinalProj\sdram_system\synthesis" --family="MAX 10" --part=10M50DAF484C7G
+Progress: Loading FinalProj/sdram_system.qsys
 Progress: Reading input file
 Progress: Adding clk_0 [clock_source 18.1]
 Progress: Parameterizing module clk_0
+Progress: Adding master_0 [altera_jtag_avalon_master 18.1]
+Progress: Parameterizing module master_0
+Progress: Adding mm_bridge_0 [altera_avalon_mm_bridge 18.1]
+Progress: Parameterizing module mm_bridge_0
 Progress: Adding new_sdram_controller_0 [altera_avalon_new_sdram_controller 18.1]
 Progress: Parameterizing module new_sdram_controller_0
+Progress: Adding pio_freeze [altera_avalon_pio 18.1]
+Progress: Parameterizing module pio_freeze
+Progress: Adding pio_frozen [altera_avalon_pio 18.1]
+Progress: Parameterizing module pio_frozen
 Progress: Building connections
 Progress: Parameterizing connections
 Progress: Validating
 Progress: Done reading input file
 Info: sdram_system.new_sdram_controller_0: SDRAM Controller will only be supported in Quartus Prime Standard Edition in the future release.
+Info: sdram_system.pio_frozen: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
 Info: sdram_system: Generating sdram_system "sdram_system" for QUARTUS_SYNTH
+Info: master_0: "sdram_system" instantiated altera_jtag_avalon_master "master_0"
+Info: mm_bridge_0: "sdram_system" instantiated altera_avalon_mm_bridge "mm_bridge_0"
 Info: new_sdram_controller_0: Starting RTL generation for module 'sdram_system_new_sdram_controller_0'
-Info: new_sdram_controller_0:   Generation command is [exec C:/intelfpga_lite/18.1/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.1/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_new_sdram_controller -- C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_new_sdram_controller/generate_rtl.pl --name=sdram_system_new_sdram_controller_0 --dir=C:/Users/Ben/AppData/Local/Temp/alt0586_2671137800715767447.dir/0002_new_sdram_controller_0_gen/ --quartus_dir=C:/intelfpga_lite/18.1/quartus --verilog --config=C:/Users/Ben/AppData/Local/Temp/alt0586_2671137800715767447.dir/0002_new_sdram_controller_0_gen//sdram_system_new_sdram_controller_0_component_configuration.pl  --do_build_sim=0  ]
+Info: new_sdram_controller_0:   Generation command is [exec C:/intelfpga_lite/18.1/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.1/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_new_sdram_controller -- C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_new_sdram_controller/generate_rtl.pl --name=sdram_system_new_sdram_controller_0 --dir=C:/Users/Ben/AppData/Local/Temp/alt0814_3294188279347720129.dir/0003_new_sdram_controller_0_gen/ --quartus_dir=C:/intelfpga_lite/18.1/quartus --verilog --config=C:/Users/Ben/AppData/Local/Temp/alt0814_3294188279347720129.dir/0003_new_sdram_controller_0_gen//sdram_system_new_sdram_controller_0_component_configuration.pl  --do_build_sim=0  ]
 Info: new_sdram_controller_0: Done RTL generation for module 'sdram_system_new_sdram_controller_0'
 Info: new_sdram_controller_0: "sdram_system" instantiated altera_avalon_new_sdram_controller "new_sdram_controller_0"
+Info: pio_freeze: Starting RTL generation for module 'sdram_system_pio_freeze'
+Info: pio_freeze:   Generation command is [exec C:/intelfpga_lite/18.1/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.1/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=sdram_system_pio_freeze --dir=C:/Users/Ben/AppData/Local/Temp/alt0814_3294188279347720129.dir/0004_pio_freeze_gen/ --quartus_dir=C:/intelfpga_lite/18.1/quartus --verilog --config=C:/Users/Ben/AppData/Local/Temp/alt0814_3294188279347720129.dir/0004_pio_freeze_gen//sdram_system_pio_freeze_component_configuration.pl  --do_build_sim=0  ]
+Info: pio_freeze: Done RTL generation for module 'sdram_system_pio_freeze'
+Info: pio_freeze: "sdram_system" instantiated altera_avalon_pio "pio_freeze"
+Info: pio_frozen: Starting RTL generation for module 'sdram_system_pio_frozen'
+Info: pio_frozen:   Generation command is [exec C:/intelfpga_lite/18.1/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.1/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=sdram_system_pio_frozen --dir=C:/Users/Ben/AppData/Local/Temp/alt0814_3294188279347720129.dir/0005_pio_frozen_gen/ --quartus_dir=C:/intelfpga_lite/18.1/quartus --verilog --config=C:/Users/Ben/AppData/Local/Temp/alt0814_3294188279347720129.dir/0005_pio_frozen_gen//sdram_system_pio_frozen_component_configuration.pl  --do_build_sim=0  ]
+Info: pio_frozen: Done RTL generation for module 'sdram_system_pio_frozen'
+Info: pio_frozen: "sdram_system" instantiated altera_avalon_pio "pio_frozen"
+Info: avalon_st_adapter: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_001: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_002: Inserting error_adapter: error_adapter_0
+Info: mm_interconnect_0: "sdram_system" instantiated altera_mm_interconnect "mm_interconnect_0"
 Info: rst_controller: "sdram_system" instantiated altera_reset_controller "rst_controller"
-Info: sdram_system: Done "sdram_system" with 3 modules, 5 files
+Info: jtag_phy_embedded_in_jtag_master: "master_0" instantiated altera_jtag_dc_streaming "jtag_phy_embedded_in_jtag_master"
+Info: timing_adt: "master_0" instantiated timing_adapter "timing_adt"
+Info: fifo: "master_0" instantiated altera_avalon_sc_fifo "fifo"
+Info: b2p: "master_0" instantiated altera_avalon_st_bytes_to_packets "b2p"
+Info: p2b: "master_0" instantiated altera_avalon_st_packets_to_bytes "p2b"
+Info: transacto: "master_0" instantiated altera_avalon_packets_to_master "transacto"
+Info: b2p_adapter: "master_0" instantiated channel_adapter "b2p_adapter"
+Info: p2b_adapter: "master_0" instantiated channel_adapter "p2b_adapter"
+Info: mm_bridge_0_m0_translator: "mm_interconnect_0" instantiated altera_merlin_master_translator "mm_bridge_0_m0_translator"
+Info: new_sdram_controller_0_s1_translator: "mm_interconnect_0" instantiated altera_merlin_slave_translator "new_sdram_controller_0_s1_translator"
+Info: mm_bridge_0_m0_agent: "mm_interconnect_0" instantiated altera_merlin_master_agent "mm_bridge_0_m0_agent"
+Info: new_sdram_controller_0_s1_agent: "mm_interconnect_0" instantiated altera_merlin_slave_agent "new_sdram_controller_0_s1_agent"
+Info: router: "mm_interconnect_0" instantiated altera_merlin_router "router"
+Info: router_001: "mm_interconnect_0" instantiated altera_merlin_router "router_001"
+Info: router_002: "mm_interconnect_0" instantiated altera_merlin_router "router_002"
+Info: router_003: "mm_interconnect_0" instantiated altera_merlin_router "router_003"
+Info: master_0_master_limiter: "mm_interconnect_0" instantiated altera_merlin_traffic_limiter "master_0_master_limiter"
+Info: Reusing file C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/altera_avalon_sc_fifo.v
+Info: Reusing file C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/altera_avalon_st_pipeline_base.v
+Info: new_sdram_controller_0_s1_burst_adapter: "mm_interconnect_0" instantiated altera_merlin_burst_adapter "new_sdram_controller_0_s1_burst_adapter"
+Info: Reusing file C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/altera_avalon_st_pipeline_stage.sv
+Info: Reusing file C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/altera_avalon_st_pipeline_base.v
+Info: cmd_demux: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "cmd_demux"
+Info: cmd_demux_001: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "cmd_demux_001"
+Info: cmd_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "cmd_mux"
+Info: cmd_mux_001: "mm_interconnect_0" instantiated altera_merlin_multiplexer "cmd_mux_001"
+Info: Reusing file C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: rsp_demux: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "rsp_demux"
+Info: rsp_demux_001: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "rsp_demux_001"
+Info: rsp_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "rsp_mux"
+Info: Reusing file C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: rsp_mux_001: "mm_interconnect_0" instantiated altera_merlin_multiplexer "rsp_mux_001"
+Info: Reusing file C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: master_0_master_to_new_sdram_controller_0_s1_cmd_width_adapter: "mm_interconnect_0" instantiated altera_merlin_width_adapter "master_0_master_to_new_sdram_controller_0_s1_cmd_width_adapter"
+Info: Reusing file C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/altera_merlin_address_alignment.sv
+Info: Reusing file C:/Users/Ben/Documents/Quartus Projects/IPFInalProject/FinalProj/sdram_system/synthesis/submodules/altera_merlin_burst_uncompressor.sv
+Info: avalon_st_adapter: "mm_interconnect_0" instantiated altera_avalon_st_adapter "avalon_st_adapter"
+Info: avalon_st_adapter_001: "mm_interconnect_0" instantiated altera_avalon_st_adapter "avalon_st_adapter_001"
+Info: error_adapter_0: "avalon_st_adapter" instantiated error_adapter "error_adapter_0"
+Info: error_adapter_0: "avalon_st_adapter_001" instantiated error_adapter "error_adapter_0"
+Info: sdram_system: Done "sdram_system" with 39 modules, 61 files
 Info: qsys-generate succeeded.
 Info: Finished: Create HDL design files for synthesis
